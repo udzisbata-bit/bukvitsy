@@ -8,6 +8,9 @@ const DUEL_PAIRS={3:[],4:[],5:[]};
 for(const l of DATA.levels){ if(!l.boss) DUEL_PAIRS[l.start.length].push([l.start,l.end]); }
 for(const l of DATA.daily){ DUEL_PAIRS[l.start.length].push([l.start,l.end]); }
 let DUEL=null;
+function duelEsc(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function duelCleanName(v,f){return String(v||"").replace(/[<>"'&]/g,"").trim().slice(0,14)||f;}
+
 function openDuelSetup(game){
   DUEL={game,format:"hotseat",len:4,names:["Игрок 1","Игрок 2"],me:0,ws:null,code:null,
         state:null,winner:null,reason:null,typed:"",sel:null,online:false};
@@ -26,10 +29,10 @@ function renderDuelSetup(){
   const nm=document.getElementById("dsNames");
   if(DUEL.format==="hotseat"){
     nm.innerHTML=`<div class="kb-row" style="gap:8px">
-      <input id="name0" class="key wide" style="max-width:none;flex:1;font-size:20px" value="${DUEL.names[0]}" oninput="DUEL.names[0]=this.value.slice(0,14)||'Игрок 1'">
-      <input id="name1" class="key wide" style="max-width:none;flex:1;font-size:20px" value="${DUEL.names[1]}" oninput="DUEL.names[1]=this.value.slice(0,14)||'Игрок 2'"></div>`;
+      <input id="name0" class="key wide" style="max-width:none;flex:1;font-size:20px" value="${duelEsc(DUEL.names[0])}" oninput="DUEL.names[0]=duelCleanName(this.value,'Игрок 1')">
+      <input id="name1" class="key wide" style="max-width:none;flex:1;font-size:20px" value="${duelEsc(DUEL.names[1])}" oninput="DUEL.names[1]=duelCleanName(this.value,'Игрок 2')"></div>`;
   } else {
-    nm.innerHTML=`<input id="name0" class="key wide" style="max-width:none;width:100%;font-size:20px" value="${DUEL.names[0]}" oninput="DUEL.names[0]=this.value.slice(0,14)||'Игрок 1'">`;
+    nm.innerHTML=`<input id="name0" class="key wide" style="max-width:none;width:100%;font-size:20px" value="${duelEsc(DUEL.names[0])}" oninput="DUEL.names[0]=this.value.slice(0,14)||'Игрок 1'">`;
   }
   const ac=document.getElementById("dsActions");
   if(DUEL.format==="hotseat"){
@@ -207,8 +210,8 @@ function duelResult(){
   const title = DUEL.online? (w===DUEL.me?"Победа! 🏆":"Поражение 😅") : "Победа! 🏆";
   const reasonTxt = DUEL.reason==="timeout"? "соперник не успел придумать ⏰" : "цепочка доведена до цели 🪜";
   const score = DUEL.game==="chain"
-    ? `${DUEL.names[0]}: ${st.counts[0]} · ${DUEL.names[1]}: ${st.counts[1]}`
-    : `${DUEL.names[0]}: ${st.moves[0]} ходов · ${DUEL.names[1]}: ${st.moves[1]} ходов`;
+    ? `${duelEsc(DUEL.names[0])}: ${st.counts[0]} · ${duelEsc(DUEL.names[1])}: ${st.counts[1]}`
+    : `${duelEsc(DUEL.names[0])}: ${st.moves[0]} ходов · ${duelEsc(DUEL.names[1])}: ${st.moves[1]} ходов`;
   showOverlay(`<h2>${title}</h2>
     <div class="hand" style="font-size:28px">${DUEL.names[w]} побеждает!</div>
     <p class="note">${reasonTxt}</p><p class="note">${score}</p>
