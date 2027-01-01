@@ -306,7 +306,7 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
       <div class="desc">Наборщик: слова из длинного слова. Филворд: найди и вычеркни.</div>
       <span class="best" id="bestBunch"></span>
     </div>
-    <div class="card" onclick="startHangman()">
+    <div class="card" onclick="openHangmanSetup()">
       <span class="big">🪢</span><h3>Виселица</h3>
       <div class="desc">Угадывай слово по буквам. Есть подсказка и семь попыток.</div>
     </div>
@@ -399,7 +399,7 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
   </div>
 
   <div class="screen" id="scr-hangman">
-    <div class="scorebar"><span id="hmProgress">ошибки: 0 из 7</span><button class="btn small" onclick="startHangman()">🔄 новое слово</button></div>
+    <div class="scorebar"><span id="hmProgress">ошибки: 0 из 7</span><button class="btn small" onclick="nextHangmanWord()">🔄 новое слово</button><button class="btn small" onclick="hmHint()">💡 подсказка</button></div>
     <div class="hm-drawing" id="hmDrawing"></div><div class="hm-word" id="hmWord"></div>
     <div class="note" id="hmClue" style="text-align:center;margin:10px 0"></div><div class="kb" id="hmKeyboard"></div>
   </div>
@@ -988,12 +988,77 @@ async function showWordMeaning(w){
   showOverlay('<h2>📖 '+key.toUpperCase()+'</h2><div class="about-body">'+def+'</div><p class="note">Источник: Русский Викисловарь</p><div class="ov-btns"><button class="btn small" onclick="hideOverlay()">закрыть</button></div>');
  }catch(e){showOverlay('<h2>📖 '+key.toUpperCase()+'</h2><p class="note">Не удалось загрузить значение. Проверь интернет.</p><div class="ov-btns"><button class="btn small" onclick="hideOverlay()">закрыть</button></div>')}
 }
-const HM_WORDS=[["АРБУЗ","Полосатая ягода с красной мякотью."],["БЕЛКА","Рыжий зверёк, который прыгает по деревьям."],["ВОРОНА","Чёрная птица с громким карканьем."],["ГИТАРА","Музыкальный инструмент со струнами."],["ДЕРЕВО","Растение со стволом и ветками."],["ЗАМОК","Им запирают дверь; ещё так называют крепость."],["КАРМАН","Часть одежды для мелочей."],["КОМАР","Маленькое насекомое, которое кусается."],["ЛИМОН","Жёлтый кислый цитрус."],["МОЛОТОК","Инструмент, которым забивают гвозди."],["ОБЛАКО","Белая или серая масса в небе."],["ПИРОГ","Выпечка с начинкой."],["РАДУГА","Цветная дуга в небе после дождя."],["САМОЛЕТ","Летательный аппарат с крыльями."],["ТЕЛЕФОН","Устройство для звонков."],["ЧЕРЕПАХА","Животное с панцирем."]];
-let HM=null;const HM_PARTS=['<line x1="20" y1="108" x2="150" y2="108"/>','<line x1="48" y1="108" x2="48" y2="12"/>','<line x1="48" y1="12" x2="118" y2="12"/>','<line x1="118" y1="12" x2="118" y2="27"/>','<circle cx="118" cy="38" r="11"/>','<line x1="118" y1="49" x2="118" y2="78"/>','<line x1="118" y1="57" x2="100" y2="68"/>','<line x1="118" y1="57" x2="136" y2="68"/>'];
-function startHangman(){let x=HM_WORDS[Math.floor(Math.random()*HM_WORDS.length)];HM={word:x[0],clue:x[1],used:new Set(),wrong:0,done:false};show("scr-hangman");renderHangman()}
-function renderHangman(){if(!HM)return;document.getElementById("hmProgress").textContent="ошибки: "+HM.wrong+" из 7";document.getElementById("hmClue").textContent="Подсказка: "+HM.clue;document.getElementById("hmWord").innerHTML=HM.word.split("").map(c=>'<div class="hm-letter">'+(HM.used.has(c)||HM.done?c:"")+'</div>').join("");document.getElementById("hmDrawing").innerHTML='<svg class="hm-svg" viewBox="0 0 170 120" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round">'+HM_PARTS.slice(0,HM.wrong).join("")+'</svg>';document.getElementById("hmKeyboard").innerHTML=KB_ROWS.map(row=>'<div class="kb-row">'+row.split("").map(c=>'<button class="key hm-key '+(HM.used.has(c)?"used":"")+'" '+(HM.used.has(c)||HM.done?"disabled":"")+' onclick="hmGuess(\''+c+'\')">'+c+'</button>').join("")+'</div>').join("")}
-function hmGuess(c){if(!HM||HM.done||HM.used.has(c))return;HM.used.add(c);if(!HM.word.includes(c))HM.wrong++;sTap();renderHangman();if(HM.word.split("").every(x=>HM.used.has(x))){HM.done=true;renderHangman();sWin();confetti();hmFinish(true)}else if(HM.wrong>=7){HM.done=true;renderHangman();sBad();hmFinish(false)}}
-function hmFinish(win){showOverlay('<h2>'+(win?'Угадал! 🎉':'Не угадал 😅')+'</h2><div class="hand" style="font-size:30px">'+HM.word+'</div><p class="note">'+(win?'Отличная работа!':'Загаданное слово: '+HM.word)+'</p>'+wordInfoButton(HM.word)+'<div class="ov-btns"><button class="btn green" onclick="hideOverlay();startHangman()">ещё слово</button><button class="btn" onclick="hideOverlay();show(\'scr-bunch-mode\')">в меню</button></div>')}
+const HM_WORDS={
+ easy:[
+ ["АРБУЗ","Полосатая большая ягода с красной мякотью."],["БЕЛКА","Рыжий зверёк, который прыгает по деревьям."],["ВОРОНА","Чёрная птица, которая каркает."],["ГИТАРА","Музыкальный инструмент со струнами."],["ДЕРЕВО","Растение со стволом и ветками."],["ЗАМОК","Им запирают дверь."],["КАРМАН","Часть одежды для мелочей."],["КОМАР","Маленькое насекомое, которое кусается."],["ЛИМОН","Жёлтый кислый цитрус."],["МОЛОТОК","Инструмент, которым забивают гвозди."],["ОБЛАКО","Белая или серая масса в небе."],["ПИРОГ","Выпечка с начинкой."],["РАДУГА","Цветная дуга в небе после дождя."],["САМОЛЕТ","Летательный аппарат с крыльями."],["ТЕЛЕФОН","Устройство для звонков."],["ЧЕРЕПАХА","Животное с панцирем."]],
+ medium:[
+ ["БАРСУК","Лесной зверь, который живёт в норе."],["ВЕРБЛЮД","Животное с горбами, живущее в пустыне."],["ГАРМОНИЯ","Согласованное сочетание звуков или цветов."],["ДИРИЖЕР","Руководит оркестром."],["ЖАВОРОНОК","Птица, которая красиво поёт в небе."],["ЗАТМЕНИЕ","Когда одно небесное тело закрывает другое."],["ИЗБУШКА","Небольшой деревянный дом."],["КАЛЕНДАРЬ","В нём отмечены дни, недели и месяцы."],["КОЛОКОЛ","В него звонят, чтобы услышали звук."],["МАНДАРИН","Оранжевый цитрус, особенно популярный зимой."],["ПАРАШЮТ","Помогает безопасно спуститься с высоты."],["ПИРАМИДА","Геометрическая фигура или древнее сооружение."],["СКОВОРОДА","На ней жарят яйца и другие продукты."],["ФОНАРИК","Небольшой переносной источник света."],["ЧЕМОДАН","В него складывают вещи в дорогу."]],
+ hard:[
+ ["АБРИКОС","Оранжевый бархатистый фрукт с косточкой."],["АКВАРЕЛЬ","Живопись прозрачными красками на водной основе."],["АРХИПЕЛАГ","Группа островов, расположенных рядом."],["БЕЗДОРОЖЬЕ","Место, где трудно проехать из-за отсутствия дороги."],["ВОДОРОСЛЬ","Растение, которое живёт преимущественно в воде."],["ГОРИЗОНТ","Кажущаяся граница неба и земли."],["ДОСТОПРИМЕЧАТЕЛЬНОСТЬ","Известное место или объект, который интересно посетить."],["КАЛЕЙДОСКОП","Трубка с зеркалами и цветными стёклышками."],["ЛАБИРИНТ","Запутанная система проходов, из которой нужно найти выход."],["МЕТЕОРИТ","Космическое тело, упавшее на поверхность Земли."],["ПЕРПЕНДИКУЛЯР","Прямая, образующая с другой прямой прямой угол."],["ПУТЕШЕСТВЕННИК","Человек, который отправляется в дальние поездки."],["РАСПУТИЦА","Время, когда дороги становятся особенно грязными и непроходимыми."],["СОЗВЕЗДИЕ","Группа звёзд, образующая условную фигуру на небе."],["ЭЛЕКТРИЧЕСТВО","Форма энергии, благодаря которой работают многие приборы."]]
+};
+let HM=null, HM_SESSION=null;
+const HM_LEVELS=["easy","medium","hard"];
+const HM_LEVEL_NAMES={easy:"Лёгкая",medium:"Средняя",hard:"Сложная"};
+const HM_ERRORS={easy:8,medium:7,hard:6};
+const HM_PARTS=['<line x1="20" y1="108" x2="150" y2="108"/>','<line x1="48" y1="108" x2="48" y2="12"/>','<line x1="48" y1="12" x2="118" y2="12"/>','<line x1="118" y1="12" x2="118" y2="27"/>','<circle cx="118" cy="38" r="11"/>','<line x1="118" y1="49" x2="118" y2="78"/>','<line x1="118" y1="57" x2="100" y2="68"/>','<line x1="118" y1="57" x2="136" y2="68"/>'];
+function openHangmanSetup(){
+ showOverlay('<h2>🪢 Виселица</h2><p class="note">Выбери стартовую сложность. После трёх побед подряд слова станут сложнее.</p><div class="ov-btns"><button class="btn green" onclick="beginHangman(\'easy\')">Лёгкая</button><button class="btn" onclick="beginHangman(\'medium\')">Средняя</button><button class="btn red" onclick="beginHangman(\'hard\')">Сложная</button></div>');
+}
+function beginHangman(level){
+ HM_SESSION={level, wins:0, used:new Set()};
+ hideOverlay(); nextHangmanWord();
+}
+function nextHangmanWord(){
+ if(!HM_SESSION){openHangmanSetup();return;}
+ let level=HM_SESSION.level;
+ let pool=HM_WORDS[level].filter(x=>!HM_SESSION.used.has(x[0]));
+ if(!pool.length){
+   // Не повторяем слово, пока не закончится весь набор этой сложности.
+   const next=HM_LEVELS[Math.min(HM_LEVELS.indexOf(level)+1,2)];
+   if(next!==level){HM_SESSION.level=next;level=next;pool=HM_WORDS[level].filter(x=>!HM_SESSION.used.has(x[0]));}
+ }
+ if(!pool.length){
+   showOverlay('<h2>Слова закончились!</h2><p class="note">В этой серии все слова уже встречались. Начни новую игру, чтобы сбросить историю.</p><div class="ov-btns"><button class="btn green" onclick="openHangmanSetup()">новая серия</button><button class="btn" onclick="hideOverlay();show(\'scr-bunch-mode\')">в меню</button></div>');
+   return;
+ }
+ const x=pool[Math.floor(Math.random()*pool.length)];
+ HM_SESSION.used.add(x[0]);
+ HM={word:x[0],clue:x[1],used:new Set(),wrong:0,done:false,hint:false,level};
+ show("scr-hangman");renderHangman();
+}
+function renderHangman(){
+ if(!HM)return;
+ const limit=HM_ERRORS[HM.level];
+ document.getElementById("hmProgress").textContent=HM_LEVEL_NAMES[HM.level]+" · ошибки: "+HM.wrong+" из "+limit+" · победы серии: "+HM_SESSION.wins;
+ document.getElementById("hmClue").innerHTML=HM.hint?("Подсказка: "+HM.clue):'<span class="note">Подсказка не открыта</span>';
+ document.getElementById("hmDrawing").innerHTML='<svg class="hm-svg" viewBox="0 0 170 120" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round">'+HM_PARTS.slice(0,Math.min(HM.wrong,HM_PARTS.length)).join("")+'</svg>';
+ document.getElementById("hmWord").innerHTML=HM.word.split("").map(c=>'<div class="hm-letter">'+(HM.used.has(c)||HM.done?c:"")+'</div>').join("");
+ document.getElementById("hmKeyboard").innerHTML=KB_ROWS.map(row=>'<div class="kb-row">'+row.split("").map(c=>'<button class="key hm-key '+(HM.used.has(c)?"used":"")+'" '+(HM.used.has(c)||HM.done?"disabled":"")+' onclick="hmGuess(\''+c+'\')">'+c+'</button>').join("")+'</div>').join("");
+}
+function hmHint(){
+ if(!HM||HM.done||HM.hint)return;
+ HM.hint=true;renderHangman();sTap();
+}
+function hmGuess(c){
+ if(!HM||HM.done||HM.used.has(c))return;
+ HM.used.add(c);if(!HM.word.includes(c))HM.wrong++;
+ sTap();renderHangman();
+ if(HM.word.split("").every(x=>HM.used.has(x))){
+   HM.done=true;HM_SESSION.wins++;
+   if(HM_SESSION.wins>=3&&HM_SESSION.level!=="hard"){
+     HM_SESSION.level=HM_LEVELS[HM_LEVELS.indexOf(HM_SESSION.level)+1];
+     HM_SESSION.wins=0;
+   }
+   renderHangman();sWin();confetti();hmFinish(true);
+ }else if(HM.wrong>=HM_ERRORS[HM.level]){
+   HM.done=true;HM_SESSION.wins=0;renderHangman();sBad();hmFinish(false);
+ }
+}
+function hmFinish(win){
+ const next=HM_SESSION.level;
+ const msg=win?(HM_SESSION.wins===0&&next!=="easy"?"Три победы! Следующий уровень сложнее.":"Отлично! Слово разгадано."):"Попытки закончились. В следующий раз попробуем снова.";
+ showOverlay('<h2>'+(win?'Угадал! 🎉':'Не угадал 😅')+'</h2><div class="hand" style="font-size:30px">'+HM.word+'</div><p class="note">'+msg+'</p>'+wordInfoButton(HM.word)+'<div class="ov-btns"><button class="btn green" onclick="hideOverlay();nextHangmanWord()">следующее слово</button><button class="btn" onclick="hideOverlay();openHangmanSetup()">сменить сложность</button><button class="btn" onclick="hideOverlay();show(\'scr-bunch-mode\')">в меню</button></div>');
+}
 const CW_DATA={across:[{n:1,r:0,c:0,w:"КОТ",clue:"Домашний питомец, который ловит мышей.",dir:"across"},{n:4,r:2,c:0,w:"РАК",clue:"Речное членистоногое с клешнями.",dir:"across"}],down:[{n:2,r:0,c:1,w:"ОСА",clue:"Полосатое насекомое с жалом.",dir:"down"},{n:3,r:0,c:2,w:"ТОК",clue:"Поток электричества.",dir:"down"}]};
 let CW=null;
 function startCrossword(){let grid={};[...CW_DATA.across,...CW_DATA.down].forEach(e=>e.w.split("").forEach((ch,i)=>{let r=e.r+(e.dir==="down"?i:0),c=e.c+(e.dir==="down"?0:i),k=r+","+c;if(!grid[k])grid[k]={r,c,answer:ch,letter:"",numbers:[]};if(i===0)grid[k].numbers.push(e.n)}));CW={data:CW_DATA,grid,active:CW_DATA.across[0],pos:0,done:false};show("scr-crossword");renderCrossword()}
