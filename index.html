@@ -207,6 +207,72 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
 #scr-ladder .kb-row{gap:4px}
 #scr-ladder .key{height:39px;font-size:21px;border-radius:9px 4px 8px 4px}
 @media(max-height:740px){#scr-ladder.active{min-height:calc(100dvh - 88px)}#scr-ladder .key{height:35px;font-size:19px}#scr-ladder .ladder-current{min-height:42px}#scr-ladder .ladder-bar{margin:2px 0 3px}}
+
+/* Mobile-first layout: keep desktop dimensions intact, reflow only narrow screens. */
+@media (max-width: 600px) {
+  html, body { min-height:100%; }
+  body { overflow-x:hidden; }
+  .app { width:100%; max-width:560px; padding:8px 10px calc(164px + env(safe-area-inset-bottom)); }
+  header { gap:7px; padding:4px 0 8px; }
+  header .title { font-size:clamp(23px,6vw,30px); }
+  .screen.active { min-width:0; }
+  .card { padding:12px 13px; margin:9px 0; }
+  .wordrow { max-width:100%; gap:clamp(3px,1.2vw,7px); flex-wrap:nowrap; }
+  .tile { width:clamp(34px,10.2vw,48px); height:clamp(39px,11.5vw,53px); font-size:clamp(23px,7vw,31px); }
+  .fw-wrap { max-width:100%; overflow:hidden; }
+  .fw-grid { grid-template-columns:repeat(8,minmax(0,1fr)); width:min(100%,360px); gap:2px; }
+  .fw-cell { width:auto; height:auto; aspect-ratio:1; font-size:clamp(15px,4.7vw,22px); }
+  .cw-grid { grid-template-columns:repeat(3,min(15vw,46px)); grid-template-rows:repeat(3,min(15vw,46px)); }
+  .hm-word { gap:clamp(2px,1vw,5px); }
+  .hm-letter { width:clamp(23px,7vw,30px); }
+  /* Every game keyboard shares one reachable bottom dock on phones. */
+  .screen.active:has(.kb) { padding-bottom:calc(154px + env(safe-area-inset-bottom)); }
+  .kb {
+    position:fixed !important;
+    left:50% !important;
+    right:auto !important;
+    bottom:0 !important;
+    transform:translateX(-50%);
+    width:min(540px,calc(100vw - 12px));
+    box-sizing:border-box;
+    margin:0 !important;
+    padding:7px 5px calc(8px + env(safe-area-inset-bottom)) !important;
+    background:linear-gradient(to bottom,rgba(250,247,239,.94),var(--paper) 18%);
+    border:1px solid rgba(44,58,102,.12);
+    border-bottom:0;
+    border-radius:14px 14px 0 0;
+    box-shadow:0 -4px 16px rgba(44,58,102,.10);
+    z-index:20;
+  }
+  .kb-row { gap:clamp(3px,1vw,5px); margin:3px 0; }
+  .key {
+    flex:1 1 0;
+    min-width:0;
+    max-width:none;
+    height:clamp(42px,11.5vw,49px);
+    font-size:clamp(19px,5.6vw,24px);
+    border-radius:9px 4px 8px 4px;
+    touch-action:manipulation;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .key.wide { flex:1.55 1 0; max-width:none; }
+  /* Ladder: goal first, current word second, history scrolls independently. */
+  #scr-ladder.active { display:flex; flex-direction:column; min-height:calc(100dvh - 74px); gap:0; padding-bottom:calc(160px + env(safe-area-inset-bottom)); }
+  #scr-ladder .ladder-target, #scr-ladder .ladder-current { justify-content:center; min-height:0; margin:2px auto 5px; }
+  #scr-ladder .ladder-target .tile { opacity:.9; }
+  #scr-ladder .ladder-current .tile { width:clamp(38px,11.5vw,52px); height:clamp(45px,13vw,58px); font-size:clamp(27px,8vw,35px); }
+  #scr-ladder .chain { flex:1 1 auto; min-height:40px; max-height:22vh; overflow-y:auto; overscroll-behavior:contain; }
+  #scr-ladder .ladder-bar { flex-wrap:nowrap; justify-content:space-between; }
+  #scr-ladder .ladder-bar > span:last-child { display:flex; gap:5px; }
+  #scr-ladder .ladder-bar .btn.small { font-size:clamp(15px,4.4vw,18px); padding:4px 8px; }
+  #scr-ladder .kb { margin-top:0 !important; }
+}
+@media (max-width:360px) {
+  .app { padding-left:7px; padding-right:7px; }
+  #scr-ladder .ladder-bar { align-items:flex-start; }
+  #scr-ladder .ladder-bar > span:last-child { flex-wrap:wrap; justify-content:flex-end; }
+  .key { height:41px; }
+}
 </style>
 </head>
 <body>
