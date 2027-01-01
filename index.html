@@ -431,7 +431,10 @@ function show(id){
   document.getElementById("backBtn").style.visibility = id==="scr-menu" ? "hidden":"visible";
   window.scrollTo(0,0);
 }
-function goBack(){ hideOverlay(); show(BACK[cur]||"scr-menu"); if(cur==="scr-menu") renderMenu(); }
+function goBack(){
+  if(DUEL && DUEL.online && ["scr-lobby","scr-chain-duel","scr-ladder-duel"].includes(cur)){ duelExit(); return; }
+  hideOverlay(); show(BACK[cur]||"scr-menu"); if(cur==="scr-menu") renderMenu();
+}
 function updateHdr(){
   const total = Object.values(P.stars).reduce((a,b)=>a+b,0);
   document.getElementById("hdrStars").innerHTML = total? "★ "+total : "";
