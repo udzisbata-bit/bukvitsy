@@ -82,12 +82,13 @@ function wsMsg(m){
   }
   else if(m.t==="state"){
     DUEL.state=m.state;
-    if(m.rematch){ DUEL.winner=null; hideOverlay(); every(200,duelTick); }
+    if(m.rematch){ DUEL.winner=null; DUEL.waitingRematch=false; hideOverlay(); every(200,duelTick); }
     renderDuel();
   }
   else if(m.t==="result"){ DUEL.winner=m.winner; DUEL.reason=m.reason; DUEL.state=m.state; renderDuel(); duelResult(); }
   else if(m.t==="error"){ say(m.msg); sBad(); }
-  else if(m.t==="peer_left"){ say("Соперник вышел 🚪"); stopTimers(); }
+  else if(m.t==="waiting_rematch"){ say("Ждём соперника для реванша…"); }
+  else if(m.t==="peer_left"){ DUEL.waitingRematch=false; say("Соперник вышел 🚪"); stopTimers(); }
 }
 function enterDuelScreen(){
   if(DUEL.game==="chain"){ show("scr-chain-duel"); buildKB(document.getElementById("kbChainDuel"),"duelKey",[{label:"⌫",fn:"duelDel()"},{label:"✓ сказать",fn:"duelChainSubmit()"}]); }
@@ -121,9 +122,9 @@ function duelTick(){
 /* ----- chain duel ----- */
 function duelKey(c){ if(DUEL&&canType()) { DUEL.typed+=c; sTap(); renderDuel(); } }
 function duelDel(){ if(DUEL){ DUEL.typed=DUEL.typed.slice(0,-1); sTap(); renderDuel(); } }
-function canType(){ return DUEL.game==="chain" && (DUEL.online? DUEL.state.turn===DUEL.me : true); }
+function canType(){ return DUEL.game==="chain" && !DUEL.waitingRematch && (DUEL.online? DUEL.state.turn===DUEL.me : true); }
 function duelChainSubmit(){
-  if(!DUEL||DUEL.winner!==null||!canType()) return;
+  if(!DUEL||DUEL.winner!==null||DUEL.waitingRematch||!canType()) return;
   const w=DUEL.typed, st=DUEL.state;
   if(w.length<3){ say("Слово от 3 букв!"); sBad(); return; }
   if(!ALL.has(w)){ say(w+" — нет такого слова 🙅"); sBad(); return; }
@@ -137,7 +138,7 @@ function duelChainSubmit(){
 /* ----- ladder duel ----- */
 function duelLdSelect(i){ if(DUEL&&DUEL.winner===null){ DUEL.sel=DUEL.sel===i?null:i; sTap(); renderDuel(); } }
 function duelLdKey(c){
-  if(!DUEL||DUEL.winner!==null||DUEL.sel==null) { if(DUEL&&DUEL.sel==null) say("Ткни букву, которую меняешь ✏️"); return; }
+  if(!DUEL||DUEL.winner!==null||DUEL.waitingRematch||DUEL.sel==null) { if(DUEL&&DUEL.sel==null) say("Ткни букву, которую меняешь ✏️"); return; }
   const idx=duelActive(), st=DUEL.state, chain=st.chains[idx], cur=chain[chain.length-1];
   const cand=cur.slice(0,DUEL.sel)+c+cur.slice(DUEL.sel+1);
   if(cand===cur) return;
@@ -222,7 +223,7 @@ function duelResult(){
 }
 function duelRematch(){
   hideOverlay(); DUEL.winner=null; DUEL.typed=""; DUEL.sel=null;
-  if(DUEL.online){ wsSend({t:"rematch"}); }
+  if(DUEL.online){ DUEL.waitingRematch=true; wsSend({t:"rematch"}); }
   else startHotseat();
 }
 function duelExit(){
