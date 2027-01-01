@@ -462,6 +462,28 @@ for (const w of EXTRA_WORDS.split(" ")) {
 const COMMON = [];
 for (const L of [3,4,5]) COMMON.push(...DATA.common[L]);
 const COMMONSET = new Set(COMMON);
+
+// Единый игровой словарь. Для свободных игр берём проверенный короткий список
+// и слова из уже вручную составленных заданий. Старый технический DICT
+// оставляем для прохождения существующих уровней «Лестницы».
+const PLAY_WORDS = new Set(COMMON);
+for (const src of (DATA.sources || [])) {
+  for (const w of (src.answers || [])) if (/^[А-ЯЁ]{3,12}$/.test(w)) PLAY_WORDS.add(w.replace(/Ё/g,"Е"));
+}
+for (const level of [...(DATA.levels || []), ...(DATA.daily || [])]) {
+  for (const w of (level.path || [])) if (/^[А-ЯЁ]{3,12}$/.test(w)) PLAY_WORDS.add(w.replace(/Ё/g,"Е"));
+}
+const PLAY_WORDS_ARR = [...PLAY_WORDS];
+const WORD_LEVELS = {
+  child: new Set([...PLAY_WORDS].filter(w => w.length <= 5)),
+  easy: PLAY_WORDS,
+  medium: new Set([...PLAY_WORDS].filter(w => w.length <= 8)),
+  hard: PLAY_WORDS
+};
+function isPlayableWord(word, level = "easy") {
+  const w = String(word || "").toUpperCase().replace(/Ё/g,"Е").trim();
+  return /^[А-Я]{3,12}$/.test(w) && !!WORD_LEVELS[level] && WORD_LEVELS[level].has(w);
+}
 const LETTERS = "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЫЬЭЮЯ";
 const SOFT = new Set(["Ь","Ы","Й"]);
 function effLetter(w){ for (let i=w.length-1;i>=0;i--) if(!SOFT.has(w[i])) return w[i]; return w[w.length-1]; }
@@ -736,7 +758,7 @@ function chSubmit(){
   if(!CH||CH.turn!=="you") return;
   const w=CH.typed;
   if(w.length<3){ say("Слово от 3 букв!"); sBad(); return; }
-  if(!ALL.has(w)){ say(w+" — нет такого слова 🙅"); sBad(); shakeInput("chInput"); return; }
+  if(!isPlayableWord(w, P.wordLevel || "easy")){ say(w+" — нет такого слова в игровом словаре 🙅"); sBad(); shakeInput("chInput"); return; }
   if(CH.need && w[0]!==CH.need){ say("Нужна буква «"+CH.need+"»!"); sBad(); shakeInput("chInput"); return; }
   if(CH.used.has(w)){ say("Уже было!"); sBad(); shakeInput("chInput"); return; }
   CH.used.add(w); CH.last=w; CH.need=effLetter(w); CH.typed=""; CH.streak++; sOk();
@@ -751,14 +773,14 @@ function shakeInput(id){ const el=document.getElementById(id); el.classList.remo
 function botMove(){
   if(!CH||cur!=="scr-chain") return;
   const need=CH.need;
-  const cands=ALLARR.filter(w=>w[0]===need&&!CH.used.has(w));
+  const cands=PLAY_WORDS_ARR.filter(w=>w[0]===need&&!CH.used.has(w));
   if(!cands.length){ chWinBot(); return; }
   // pressure: prefer words whose last letter leaves few options
   const sample=cands.sort(()=>Math.random()-.5).slice(0,40);
   const counts={};
   for(const w of sample){
     const nl=effLetter(w);
-    if(counts[nl]===undefined) counts[nl]=ALLARR.filter(x=>x[0]===nl&&!CH.used.has(x)&&x!==w).length;
+    if(counts[nl]===undefined) counts[nl]=PLAY_WORDS_ARR.filter(x=>x[0]===nl&&!CH.used.has(x)&&x!==w).length;
   }
   sample.sort((a,b)=>counts[effLetter(a)]-counts[effLetter(b)]);
   const pick = Math.random()<.75? sample[0] : sample[Math.floor(Math.random()*Math.min(5,sample.length))];
