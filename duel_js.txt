@@ -16,31 +16,18 @@ function openDuelSetup(game){
         state:null,winner:null,reason:null,typed:"",sel:null,online:false};
   show("scr-duel-setup"); renderDuelSetup();
 }
-function setFormat(f){ DUEL.format=f; sTap(); renderDuelSetup(); }
 function setLen(n){ DUEL.len=n; sTap(); renderDuelSetup(); }
 function renderDuelSetup(){
   document.getElementById("dsRules").innerHTML = DUEL.game==="chain"
     ? "Дуэль словами: новое слово на последнюю букву прошлого. Кто не придумал за 30 секунд — проиграл. Слова не повторяются."
-    : "Гонка превращений: у обоих одно слово-старт и одно слово-цель. Меняй по одной букве, все слова — настоящие. Кто первым дойдёт до цели — победил.";
-  document.getElementById("fmtHot").classList.toggle("green", DUEL.format==="hotseat");
-  document.getElementById("fmtOn").classList.toggle("green", DUEL.format==="online");
+    : "Гонка превращений: у обоих одно слово-старт и одно слово-цель. Меняйте по одной букве по очереди. Кто первым дойдёт до цели — победил.";
   document.getElementById("dsLen").style.display = DUEL.game==="ladder"?"":"none";
-  for(const n of [3,4,5]) document.getElementById("len"+n).classList.toggle("green", DUEL.len===n);
-  const nm=document.getElementById("dsNames");
-  if(DUEL.format==="hotseat"){
-    nm.innerHTML=`<div class="kb-row" style="gap:8px">
-      <input id="name0" class="key wide" style="max-width:none;flex:1;font-size:20px" value="${duelEsc(DUEL.names[0])}" oninput="DUEL.names[0]=duelCleanName(this.value,'Игрок 1')">
-      <input id="name1" class="key wide" style="max-width:none;flex:1;font-size:20px" value="${duelEsc(DUEL.names[1])}" oninput="DUEL.names[1]=duelCleanName(this.value,'Игрок 2')"></div>`;
-  } else {
-    nm.innerHTML=`<input id="name0" class="key wide" style="max-width:none;width:100%;font-size:20px" value="${duelEsc(DUEL.names[0])}" oninput="DUEL.names[0]=this.value.slice(0,14)||'Игрок 1'">`;
-  }
-  const ac=document.getElementById("dsActions");
-  if(DUEL.format==="hotseat"){
-    ac.innerHTML=`<button class="btn green" onclick="startHotseat()">начать дуэль ▶</button>`;
-  } else {
-    ac.innerHTML=`<button class="btn green" onclick="wsCreate()">создать комнату</button>
-                  <button class="btn" onclick="wsJoinScreen()">войти по коду</button>`;
-  }
+  for(const n of [3,4,5]) document.getElementById("len"+n).classList.toggle("green",DUEL.len===n);
+  document.getElementById("dsNames").innerHTML=`<div class="kb-row" style="gap:8px">
+    <input id="name0" class="key wide" style="max-width:none;flex:1;font-size:20px" maxlength="14" value="${duelEsc(DUEL.names[0])}" oninput="DUEL.names[0]=duelCleanName(this.value,'Игрок 1')">
+    <input id="name1" class="key wide" style="max-width:none;flex:1;font-size:20px" maxlength="14" value="${duelEsc(DUEL.names[1])}" oninput="DUEL.names[1]=duelCleanName(this.value,'Игрок 2')">
+  </div>`;
+  document.getElementById("dsActions").innerHTML=`<button class="btn green" onclick="startHotseat()">начать дуэль ▶</button>`;
 }
 /* ----- online ----- */
 function wsUrl(){ return (location.protocol==="https:"?"wss://":"ws://")+location.host+"/ws"; }
