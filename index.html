@@ -221,12 +221,20 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
       <div class="desc">Наборщик: слова из длинного слова. Филворд: найди и вычеркни.</div>
       <span class="best" id="bestBunch"></span>
     </div>
+    <div class="card" onclick="startHangman()">
+      <span class="big">🪢</span><h3>Виселица</h3>
+      <div class="desc">Угадывай слово по буквам. Есть подсказка и семь попыток.</div>
+    </div>
+    <div class="card" onclick="startCrossword()">
+      <span class="big">🧩</span><h3>Мини-кроссворд</h3>
+      <div class="desc">Заполняй сетку по определениям. Слова пересекаются.</div>
+    </div>
     <div class="card" onclick="startDaily()" id="dailyCard">
       <span class="big">📅</span><h3>Задание дня</h3>
       <div class="desc" id="dailyDesc">Особая лестница на сегодня.</div>
     </div>
     <div class="footer">
-      <span class="note" id="dictCount"></span> · <a onclick="openAbout()">об игре и правилах</a>
+      <span class="note" id="dictCount"></span> · <span class="note">версия 01.01.2027 · обновлённые игры</span> · <a onclick="openAbout()">об игре и правилах</a>
     </div>
   </div>
 
