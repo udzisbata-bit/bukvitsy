@@ -168,6 +168,26 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
   .key{height:42px;font-size:21px;}
   .menu-head h1{font-size:38px;}
 }
+
+/* Keyboard is consistently docked at the bottom of the game content */
+.screen.active{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.kb{position:sticky;bottom:0;z-index:6;margin:14px -4px 0;padding:9px 4px calc(8px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(250,247,239,0),var(--paper) 18%);border-radius:14px}
+.kb-row{display:flex;justify-content:center;gap:4px;margin:4px 0}
+.key{min-width:0;flex:1;max-width:42px;height:46px;touch-action:manipulation}
+.key.wide{max-width:none;flex:1.6}
+.hm-drawing{min-height:110px;display:flex;justify-content:center;align-items:center;margin:8px auto}
+.hm-svg{width:180px;height:120px}.hm-word{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:12px 0}
+.hm-letter{width:30px;height:40px;border-bottom:3px solid var(--ink);display:flex;align-items:center;justify-content:center;font:700 25px Caveat,serif}
+.hm-key.used{opacity:.3;pointer-events:none}
+.cw-grid{display:grid;grid-template-columns:repeat(3,46px);grid-template-rows:repeat(3,46px);gap:3px;justify-content:center;margin:12px auto}
+.cw-cell{position:relative;background:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;font:700 25px Caveat,serif}
+.cw-cell.block{background:var(--ink)}.cw-cell.active{background:#f6e5a9}
+.cw-num{position:absolute;top:1px;left:3px;font:10px Arial;color:#777}
+.cw-clues{display:flex;flex-direction:column;gap:5px;margin:5px 0 10px}
+.cw-clue{width:100%;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.cw-clue.active{border-color:var(--red);background:#fff1e9}
+.word-info{margin:4px 3px;padding:3px 8px;font-size:13px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+@media(max-width:430px){.cw-grid{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px)}.cw-cell{font-size:23px}.key{height:42px;font-size:19px}}
 </style>
 </head>
 <body>
@@ -200,14 +220,6 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
       <span class="big">🔤</span><h3>Куча букв</h3>
       <div class="desc">Наборщик: слова из длинного слова. Филворд: найди и вычеркни.</div>
       <span class="best" id="bestBunch"></span>
-    </div>
-    <div class="card" style="cursor:default">
-      <span class="big">⚔️</span><h3>Дуэли</h3>
-      <div class="desc">Сыграй вдвоём на одном устройстве или онлайн по коду комнаты.</div>
-      <div class="kb-row" style="gap:8px;margin-top:10px">
-        <button class="btn small" onclick="event.stopPropagation();openDuelSetup('chain')">🔗 Цепочка</button>
-        <button class="btn small" onclick="event.stopPropagation();openDuelSetup('ladder')">🪜 Лестница</button>
-      </div>
     </div>
     <div class="card" onclick="startDaily()" id="dailyCard">
       <span class="big">📅</span><h3>Задание дня</h3>
@@ -265,6 +277,8 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
   <div class="screen" id="scr-bunch-mode">
     <div class="card" onclick="startNabor()"><span class="big">✏️</span><h3>Наборщик</h3><div class="desc">Дано длинное слово. Составь из его букв как можно больше слов за 60 секунд. Буквы можно использовать не чаще, чем они встречаются.</div><span class="best" id="bestNabor"></span></div>
     <div class="card" onclick="startFilword()"><span class="big">🔍</span><h3>Филворд</h3><div class="desc">Слова спрятались в сетке букв — по горизонтали, вертикали и диагонали. Ткни первую и последнюю букву, чтобы вычеркнуть.</div><span class="best" id="bestFilword"></span></div>
+    <div class="card" onclick="startHangman()"><span class="big">🪢</span><h3>Виселица</h3><div class="desc">Угадай слово по буквам. Есть подсказка и семь попыток.</div></div>
+    <div class="card" onclick="startCrossword()"><span class="big">🧩</span><h3>Мини-кроссворд</h3><div class="desc">Заполни сетку по определениям. Слова пересекаются.</div></div>
   </div>
 
   <!-- NABOR -->
@@ -290,6 +304,19 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
     <div class="fw-list" id="fwList"></div>
     <p class="note" style="text-align:center">Ткни первую букву слова, потом последнюю. Слово может идти в любую сторону.</p>
   </div>
+
+  <div class="screen" id="scr-hangman">
+    <div class="scorebar"><span id="hmProgress">ошибки: 0 из 7</span><button class="btn small" onclick="startHangman()">🔄 новое слово</button></div>
+    <div class="hm-drawing" id="hmDrawing"></div><div class="hm-word" id="hmWord"></div>
+    <div class="note" id="hmClue" style="text-align:center;margin:10px 0"></div><div class="kb" id="hmKeyboard"></div>
+  </div>
+  <div class="screen" id="scr-crossword">
+    <div class="scorebar"><span id="cwProgress">0 из 4 слов</span><button class="btn small" onclick="startCrossword()">🔄 новая сетка</button></div>
+    <div class="cw-grid" id="cwGrid"></div>
+    <div class="rowlabel">По горизонтали</div><div class="cw-clues" id="cwAcross"></div>
+    <div class="rowlabel">По вертикали</div><div class="cw-clues" id="cwDown"></div>
+    <div class="kb" id="cwKeyboard"></div><p class="note" style="text-align:center">Выбери определение и набирай слово.</p>
+  </div>
 </div>
 
 <!-- bubble -->
@@ -308,7 +335,7 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
     <h4>🔗 Цепочка</h4>
     Каждое следующее слово начинается на последнюю букву предыдущего (Ь, Ы, Й пропускаются). Слова не повторяются.
     <h4>🔤 Куча букв</h4>
-    <b>Наборщик</b> — слова из букв длинного слова за минуту. <b>Филворд</b> — найди спрятанные слова в сетке и вычеркни их.
+    <b>Наборщик</b> — составляй слова из букв. <b>Филворд</b> — найди слова в сетке. <b>Виселица</b> — угадай слово. <b>Мини-кроссворд</b> — заполни сетку по определениям.
     <h4>📖 Словарь</h4>
     <span id="aboutDict"></span> существительных (именительный падеж, единственное число). Ё = Е. Словарь: OpenCorpora / pymorphy3 (CC BY-SA), частоты: FrequencyWords. Шрифт Caveat (OFL). Маскоты нарисованы нейросетью.
     <h4>⚙️</h4>
@@ -319,51 +346,6 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
     <button class="btn small" onclick="closeAbout()">закрыть</button>
   </div>
 </div></div>
-
-
-  <!-- DUEL SETUP -->
-  <div class="screen" id="scr-duel-setup">
-    <p class="note" id="dsRules"></p>
-    <div class="rowlabel">играют по очереди на одном устройстве:</div>
-    <div id="dsLen">
-      <div class="rowlabel">длина слов:</div>
-      <div class="kb-row" style="gap:8px">
-        <button class="btn small lenchip" id="len3" onclick="setLen(3)">3 буквы</button>
-        <button class="btn small lenchip" id="len4" onclick="setLen(4)">4 буквы</button>
-        <button class="btn small lenchip" id="len5" onclick="setLen(5)">5 букв</button>
-      </div>
-    </div>
-    <div class="rowlabel">имена:</div>
-    <div id="dsNames"></div>
-    <div id="dsActions" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"></div>
-  </div>
-
-  <!-- CHAIN DUEL -->
-  <div class="screen" id="scr-chain-duel">
-    <div class="scorebar" id="cdBadges"></div>
-    <div class="timerbar"><div class="fill" id="cdTimer"></div></div>
-    <div class="rowlabel" id="cdPrompt"></div>
-    <div class="wordrow chain-last" id="cdLast"></div>
-    <div class="rowlabel">слово:</div>
-    <div class="wordrow inputrow" id="cdInput"></div>
-    <div class="kb" id="kbChainDuel"></div>
-    <div class="rowlabel" style="margin-top:10px">уже было:</div>
-    <div class="used" id="cdUsed"></div>
-  </div>
-
-  <!-- LADDER DUEL -->
-  <div class="screen" id="scr-ladder-duel">
-    <div class="rowlabel">цель:</div>
-    <div class="wordrow" id="lduTarget"></div>
-    <div class="timerbar" id="lduTimerWrap"><div class="fill" id="lduTimer"></div></div>
-    <div class="rowlabel" id="lduTurn"></div>
-    <div id="lduPanels"></div>
-    <div class="ladder-bar">
-      <span class="counter" id="lduInfo"></span>
-      <button class="btn small" onclick="duelLdUndo()">↩ откат</button>
-    </div>
-    <div class="kb" id="kbLadderDuel"></div>
-  </div>
 
 
 <script>
@@ -410,8 +392,8 @@ const sBad=()=>tone(160,.18,"sawtooth",.05);
 const sWin=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.18,"triangle",.08,i*.12));};
 
 /* ---------- screens ---------- */
-const TITLES = {"scr-menu":"Игры про слова","scr-ladder-map":"Лестница слов","scr-ladder":"Лестница слов","scr-chain-mode":"Цепочка","scr-chain":"Цепочка","scr-bunch-mode":"Куча букв","scr-nabor":"Наборщик","scr-filword":"Филворд"};
-const BACK = {"scr-ladder-map":"scr-menu","scr-ladder":"scr-ladder-map","scr-chain-mode":"scr-menu","scr-chain":"scr-chain-mode","scr-bunch-mode":"scr-menu","scr-nabor":"scr-bunch-mode","scr-filword":"scr-bunch-mode"};
+const TITLES = {"scr-menu":"Игры про слова","scr-ladder-map":"Лестница слов","scr-ladder":"Лестница слов","scr-chain-mode":"Цепочка","scr-chain":"Цепочка","scr-bunch-mode":"Куча букв","scr-nabor":"Наборщик","scr-filword":"Филворд","scr-hangman":"Виселица","scr-crossword":"Мини-кроссворд"};
+const BACK = {"scr-ladder-map":"scr-menu","scr-ladder":"scr-ladder-map","scr-chain-mode":"scr-menu","scr-chain":"scr-chain-mode","scr-bunch-mode":"scr-menu","scr-nabor":"scr-bunch-mode","scr-filword":"scr-bunch-mode","scr-hangman":"scr-bunch-mode","scr-crossword":"scr-bunch-mode"};
 let cur = "scr-menu";
 function show(id){
   stopTimers();
@@ -423,7 +405,6 @@ function show(id){
   window.scrollTo(0,0);
 }
 function goBack(){
-  if(DUEL && DUEL.online && ["scr-lobby","scr-chain-duel","scr-ladder-duel"].includes(cur)){ duelExit(); return; }
   hideOverlay(); show(BACK[cur]||"scr-menu"); if(cur==="scr-menu") renderMenu();
 }
 function updateHdr(){
@@ -537,8 +518,8 @@ function beginLadder(level,id,next){
 }
 function renderLadder(){
   const L=LD.level.start.length;
-  document.getElementById("ldStart").innerHTML=tiles(LD.level.start);
-  document.getElementById("ldTarget").innerHTML=tiles(LD.level.end);
+  document.getElementById("ldStart").innerHTML=tiles(LD.level.start)+wordInfoButton(LD.level.start);
+  document.getElementById("ldTarget").innerHTML=tiles(LD.level.end)+wordInfoButton(LD.level.end);
   const ch=document.getElementById("ldChain");
   ch.innerHTML=LD.chain.map((w,i)=>{
     const last=i===LD.chain.length-1;
@@ -717,7 +698,7 @@ function nbTick(){
 function renderNabor(){
   document.getElementById("nbScore").innerHTML="очки: <b>"+NB.score+"</b>";
   document.getElementById("nbCount").textContent=NB.found.size+" из "+NB.answers.size;
-  document.getElementById("nbSource").innerHTML=tiles(NB.src.word,{mini:true});
+  document.getElementById("nbSource").innerHTML=tiles(NB.src.word,{mini:true})+wordInfoButton(NB.src.word);
   document.getElementById("nbInput").innerHTML=NB.typed?tiles(NB.typed):`<div class="tile ghost">?</div>`;
   document.getElementById("nbFound").innerHTML=[...NB.found].sort().map(w=>`<span class="chip found">${w}</span>`).join("");
 }
@@ -864,235 +845,41 @@ renderMenu();
 
 
 
-/* ================= DUELS (2 players) ================= */
-TITLES["scr-duel-setup"]="Дуэль"; TITLES["scr-lobby"]="Комната";
-TITLES["scr-chain-duel"]="Цепочка · дуэль"; TITLES["scr-ladder-duel"]="Лестница · дуэль";
-BACK["scr-duel-setup"]="scr-menu"; BACK["scr-lobby"]="scr-duel-setup";
-BACK["scr-chain-duel"]="scr-duel-setup"; BACK["scr-ladder-duel"]="scr-duel-setup";
-const DUEL_PAIRS={3:[],4:[],5:[]};
-for(const l of DATA.levels){ if(!l.boss) DUEL_PAIRS[l.start.length].push([l.start,l.end]); }
-for(const l of DATA.daily){ DUEL_PAIRS[l.start.length].push([l.start,l.end]); }
-let DUEL=null;
-function duelEsc(v){return String(v??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
-function duelCleanName(v,f){return String(v||"").replace(/[<>"'&]/g,"").trim().slice(0,14)||f;}
 
-function openDuelSetup(game){
-  DUEL={game,format:"hotseat",len:4,names:["Игрок 1","Игрок 2"],me:0,ws:null,code:null,
-        state:null,winner:null,reason:null,typed:"",sel:null,online:false};
-  show("scr-duel-setup"); renderDuelSetup();
-}
-function setLen(n){ DUEL.len=n; sTap(); renderDuelSetup(); }
-function renderDuelSetup(){
-  document.getElementById("dsRules").innerHTML = DUEL.game==="chain"
-    ? "Дуэль словами: новое слово на последнюю букву прошлого. Кто не придумал за 30 секунд — проиграл. Слова не повторяются."
-    : "Гонка превращений: у обоих одно слово-старт и одно слово-цель. Меняйте по одной букве по очереди. Кто первым дойдёт до цели — победил.";
-  document.getElementById("dsLen").style.display = DUEL.game==="ladder"?"":"none";
-  for(const n of [3,4,5]) document.getElementById("len"+n).classList.toggle("green",DUEL.len===n);
-  document.getElementById("dsNames").innerHTML=`<div class="kb-row" style="gap:8px">
-    <input id="name0" class="key wide" style="max-width:none;flex:1;font-size:20px" maxlength="14" value="${duelEsc(DUEL.names[0])}" oninput="DUEL.names[0]=duelCleanName(this.value,'Игрок 1')">
-    <input id="name1" class="key wide" style="max-width:none;flex:1;font-size:20px" maxlength="14" value="${duelEsc(DUEL.names[1])}" oninput="DUEL.names[1]=duelCleanName(this.value,'Игрок 2')">
-  </div>`;
-  document.getElementById("dsActions").innerHTML=`<button class="btn green" onclick="startHotseat()">начать дуэль ▶</button>`;
-}
-/* ----- online ----- */
-function wsUrl(){ return (location.protocol==="https:"?"wss://":"ws://")+location.host+"/ws"; }
-function wsConnect(cb){
-  if(!location.host){ say("Онлайн работает только через сервер (запусти server.py)"); return; }
-  try{ DUEL.ws=new WebSocket(wsUrl()); }catch(e){ say("Не удалось подключиться"); return; }
-  DUEL.ws.onopen=()=>{ cb&&cb(); };
-  DUEL.ws.onmessage=e=>{ try{ wsMsg(JSON.parse(e.data)); }catch(err){} };
-  DUEL.ws.onerror=()=>{ say("Сервер недоступен 😕"); };
-  DUEL.ws.onclose=()=>{ if(DUEL&&DUEL.online&&(cur==="scr-chain-duel"||cur==="scr-ladder-duel")) say("Связь потеряна"); };
-}
-function wsSend(o){ if(DUEL.ws&&DUEL.ws.readyState===1) DUEL.ws.send(JSON.stringify(o)); }
-function wsCreate(){ wsConnect(()=>wsSend({t:"create",game:DUEL.game,len:DUEL.len,name:DUEL.names[0]})); }
-function wsJoinScreen(){ show("scr-lobby"); renderLobby("join"); }
-function renderLobby(mode){
-  const b=document.getElementById("lobbyBody");
-  if(mode==="wait"){
-    b.innerHTML=`<div class="rowlabel">код комнаты — скажи другу:</div>
-      <div class="hand" style="font-size:64px;letter-spacing:10px;color:var(--red)">${DUEL.code}</div>
-      <p class="note">ждём второго игрока…</p>
-      <button class="btn small" onclick="duelExit()">отмена</button>`;
-  } else {
-    b.innerHTML=`<div class="rowlabel">введи код комнаты:</div>
-      <input id="joinCode" class="key wide" style="max-width:none;width:220px;font-size:34px;letter-spacing:8px;text-align:center;text-transform:uppercase" maxlength="4">
-      <div style="margin-top:14px"><button class="btn green" onclick="wsJoin()">войти ▶</button></div>`;
+const WORD_CACHE_KEY="bukvitsy-word-meanings-v1";
+let WORD_CACHE={};try{WORD_CACHE=JSON.parse(localStorage.getItem(WORD_CACHE_KEY)||"{}")}catch(e){}
+function wordInfoButton(w){w=String(w||"").replace(/[^А-ЯЁа-яё]/g,"");return w?'<button class="word-info" onclick="showWordMeaning(\''+w+'\')">📖 значение</button>':""}
+async function showWordMeaning(w){
+ const key=String(w||"").toLowerCase().replace(/ё/g,"е").trim();if(!key)return;
+ showOverlay('<h2>📖 '+key.toUpperCase()+'</h2><p class="note">Ищу значение…</p><div class="ov-btns"><button class="btn small" onclick="hideOverlay()">закрыть</button></div>');
+ try{
+  let def=WORD_CACHE[key];
+  if(!def){
+   const u="https://ru.wiktionary.org/w/api.php?action=query&prop=extracts&explaintext=1&format=json&origin=*&titles="+encodeURIComponent(key);
+   const r=await fetch(u);if(!r.ok)throw Error();const d=await r.json(),p=Object.values(d.query.pages||{})[0];let raw=p&&p.extract||"";
+   if(!raw||p.missing!==undefined)def="Определение не найдено.";
+   else{let pos=raw.indexOf("== Русский ==");if(pos>=0)raw=raw.slice(pos+13);let stop=raw.search(/\n==[^=]/);if(stop>0)raw=raw.slice(0,stop);def=raw.split("\n").map(x=>x.trim()).filter(Boolean).slice(0,8).join("\n").slice(0,900)||"Не удалось извлечь краткое определение."}
+   WORD_CACHE[key]=def;try{localStorage.setItem(WORD_CACHE_KEY,JSON.stringify(WORD_CACHE))}catch(e){}
   }
+  def=def.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");
+  showOverlay('<h2>📖 '+key.toUpperCase()+'</h2><div class="about-body">'+def+'</div><p class="note">Источник: Русский Викисловарь</p><div class="ov-btns"><button class="btn small" onclick="hideOverlay()">закрыть</button></div>');
+ }catch(e){showOverlay('<h2>📖 '+key.toUpperCase()+'</h2><p class="note">Не удалось загрузить значение. Проверь интернет.</p><div class="ov-btns"><button class="btn small" onclick="hideOverlay()">закрыть</button></div>')}
 }
-function wsJoin(){
-  const c=(document.getElementById("joinCode").value||"").toUpperCase().trim();
-  if(c.length<4){ say("Код из 4 символов"); return; }
-  wsConnect(()=>wsSend({t:"join",code:c,name:DUEL.names[0]}));
-}
-function wsMsg(m){
-  if(m.t==="created"){ DUEL.code=m.code; DUEL.me=0; DUEL.online=true; show("scr-lobby"); renderLobby("wait"); }
-  else if(m.t==="welcome"){
-    DUEL.me=m.you; DUEL.names=m.names; DUEL.state=m.state; DUEL.online=true; DUEL.winner=null;
-    enterDuelScreen(); every(200,duelTick); renderDuel();
-    say(m.you===0?"Ты начинаешь!":"Дуэль началась!");
-  }
-  else if(m.t==="state"){
-    DUEL.state=m.state;
-    if(m.rematch){ DUEL.winner=null; DUEL.waitingRematch=false; hideOverlay(); every(200,duelTick); }
-    renderDuel();
-  }
-  else if(m.t==="result"){ DUEL.winner=m.winner; DUEL.reason=m.reason; DUEL.state=m.state; renderDuel(); duelResult(); }
-  else if(m.t==="error"){ say(m.msg); sBad(); }
-  else if(m.t==="waiting_rematch"){ say("Ждём соперника для реванша…"); }
-  else if(m.t==="peer_left"){ DUEL.waitingRematch=false; say("Соперник вышел 🚪"); stopTimers(); }
-}
-function enterDuelScreen(){
-  if(DUEL.game==="chain"){ show("scr-chain-duel"); buildKB(document.getElementById("kbChainDuel"),"duelKey",[{label:"⌫",fn:"duelDel()"},{label:"✓ сказать",fn:"duelChainSubmit()"}]); }
-  else { show("scr-ladder-duel"); buildKB(document.getElementById("kbLadderDuel"),"duelLdKey"); }
-}
-/* ----- hotseat ----- */
-function startHotseat(){
-  DUEL.online=false; DUEL.winner=null; DUEL.typed=""; DUEL.sel=null;
-  if(DUEL.game==="chain"){
-    DUEL.state={last:null,need:null,used:[],turn:0,deadline:Date.now()+30000,counts:[0,0]};
-  } else {
-    const pool=DUEL_PAIRS[DUEL.len]; const [a,b]=pool[Math.floor(Math.random()*pool.length)];
-    DUEL.state={start:a,end:b,chains:[[a],[a]],moves:[0,0],turn:0,deadline:Date.now()+25000};
-  }
-  enterDuelScreen(); every(200,duelTick); renderDuel();
-}
-function duelActive(){ return DUEL.online? DUEL.me : DUEL.state.turn; }
-function duelTick(){
-  if(!DUEL||!DUEL.state||DUEL.winner!==null) return;
-  const st=DUEL.state;
-  if(DUEL.game==="chain"){
-    const total=30000, left=st.deadline-Date.now();
-    document.getElementById("cdTimer").style.width=Math.max(0,left/total*100)+"%";
-    if(!DUEL.online&&left<=0) endDuel(1-st.turn,"timeout");
-  } else if(!DUEL.online){
-    const total=25000, left=st.deadline-Date.now();
-    document.getElementById("lduTimer").style.width=Math.max(0,left/total*100)+"%";
-    if(left<=0) endDuel(1-st.turn,"timeout");
-  }
-}
-/* ----- chain duel ----- */
-function duelKey(c){ if(DUEL&&canType()) { DUEL.typed+=c; sTap(); renderDuel(); } }
-function duelDel(){ if(DUEL){ DUEL.typed=DUEL.typed.slice(0,-1); sTap(); renderDuel(); } }
-function canType(){ return DUEL.game==="chain" && !DUEL.waitingRematch && (DUEL.online? DUEL.state.turn===DUEL.me : true); }
-function duelChainSubmit(){
-  if(!DUEL||DUEL.winner!==null||DUEL.waitingRematch||!canType()) return;
-  const w=DUEL.typed, st=DUEL.state;
-  if(w.length<3){ say("Слово от 3 букв!"); sBad(); return; }
-  if(!ALL.has(w)){ say(w+" — нет такого слова 🙅"); sBad(); return; }
-  if(st.need&&w[0]!==st.need){ say("Нужна буква «"+st.need+"»!"); sBad(); return; }
-  if(st.used.includes(w)){ say("Уже было!"); sBad(); return; }
-  DUEL.typed="";
-  if(DUEL.online){ wsSend({t:"move",word:w}); return; }
-  st.used.push(w); st.last=w; st.need=effLetter(w); st.counts[st.turn]++;
-  st.turn=1-st.turn; st.deadline=Date.now()+30000; sOk(); renderDuel();
-}
-/* ----- ladder duel ----- */
-function duelLdSelect(i){ if(DUEL&&DUEL.winner===null){ DUEL.sel=DUEL.sel===i?null:i; sTap(); renderDuel(); } }
-function duelLdKey(c){
-  if(!DUEL||DUEL.winner!==null||DUEL.waitingRematch||DUEL.sel==null) { if(DUEL&&DUEL.sel==null) say("Ткни букву, которую меняешь ✏️"); return; }
-  const idx=duelActive(), st=DUEL.state, chain=st.chains[idx], cur=chain[chain.length-1];
-  const cand=cur.slice(0,DUEL.sel)+c+cur.slice(DUEL.sel+1);
-  if(cand===cur) return;
-  if(!DICT[cur.length].has(cand)){ say(cand+" — нет такого слова 🙅"); sBad(); return; }
-  if(chain.includes(cand)){ say("Уже было в твоей цепочке!"); sBad(); return; }
-  DUEL.sel=null;
-  if(DUEL.online){ wsSend({t:"move",word:cand}); return; }
-  chain.push(cand); st.moves[idx]++; sOk();
-  if(cand===st.end){ renderDuel(); endDuel(idx,"finish"); return; }
-  st.turn=1-st.turn; st.deadline=Date.now()+25000; renderDuel();
-}
-function duelLdUndo(){
-  if(!DUEL||DUEL.winner!==null) return;
-  const idx=duelActive(), st=DUEL.state;
-  if(st.chains[idx].length<=1) return;
-  DUEL.sel=null;
-  if(DUEL.online){ wsSend({t:"undo"}); return; }
-  st.chains[idx].pop(); st.moves[idx]=Math.max(0,st.moves[idx]-1);
-  st.turn=1-st.turn; st.deadline=Date.now()+25000; sTap(); renderDuel();
-}
-/* ----- render ----- */
-function renderDuel(){
-  if(!DUEL||!DUEL.state) return;
-  if(DUEL.game==="chain") renderChainDuel(); else renderLadderDuel();
-}
-function badge(i){
-  const st=DUEL.state, active=st.turn===i&&DUEL.winner===null;
-  const cnt=DUEL.game==="chain"?st.counts[i]:st.moves[i];
-  return `<span class="chip ${active?"found":""}" style="${active?"border-color:var(--red);color:var(--red)":""}">${active?"▶ ":""}${duelEsc(DUEL.names[i])} · ${cnt}</span>`;
-}
-function renderChainDuel(){
-  const st=DUEL.state;
-  document.getElementById("cdBadges").innerHTML=badge(0)+badge(1);
-  const lastEl=document.getElementById("cdLast");
-  if(st.last){ const ci=st.last.lastIndexOf(effLetter(st.last)); lastEl.innerHTML=tiles(st.last,{circle:ci});
-    document.getElementById("cdPrompt").innerHTML=`слово на букву <b class="hand" style="font-size:26px;color:var(--red)">${st.need}</b> · ход: <b>${DUEL.names[st.turn]}</b>`;
-  } else { lastEl.innerHTML=""; document.getElementById("cdPrompt").innerHTML=`<b>${DUEL.names[st.turn]}</b>, начни с любого слова`; }
-  document.getElementById("cdInput").innerHTML=DUEL.typed?tiles(DUEL.typed):`<div class="tile ghost">?</div>`;
-  document.getElementById("cdUsed").innerHTML=st.used.map(w=>`<span class="chip">${w}</span>`).join("");
-}
-function renderLadderDuel(){
-  const st=DUEL.state, act=duelActive();
-  document.getElementById("lduTarget").innerHTML=tiles(st.end);
-  document.getElementById("lduTimerWrap").style.display=DUEL.online?"none":"";
-  document.getElementById("lduTurn").innerHTML=DUEL.online
-    ? `ты: <b>${DUEL.names[DUEL.me]}</b> · гонка идёт!`
-    : `ход: <b style="color:var(--red)">${DUEL.names[st.turn]}</b> (одно действие за ход)`;
-  document.getElementById("lduPanels").innerHTML=[0,1].map(i=>{
-    const chain=st.chains[i], cur=chain[chain.length-1], prev=chain.length>1?chain[chain.length-2]:null;
-    const mine=i===act;
-    const changed=prev?diffPos(prev,cur):-1;
-    return `<div class="card" style="cursor:default;${mine?"border-color:var(--red)":"opacity:.8"}">
-      <div class="scorebar"><span>${DUEL.names[i]} ${mine?"✏️":""}</span><span>ходов: ${st.moves[i]}</span></div>
-      ${prev?`<div class="note" style="text-align:center">было: ${prev}</div>`:""}
-      <div class="wordrow">${tiles(cur,{click:mine?"duelLdSelect":null,sel:mine?DUEL.sel:null,changed:changed>=0?changed:null})}</div>
-      <div class="note" style="text-align:center">цепочка: ${chain.join(" → ")}</div>
-    </div>`;
-  }).join("");
-  document.getElementById("lduInfo").textContent=DUEL.online?"кто первый дойдёт до цели":"меняй букву или откатывай — ход перейдёт дальше";
-}
-/* ----- result ----- */
-function endDuel(winner,reason){
-  DUEL.winner=winner; DUEL.reason=reason; stopTimers(); renderDuel(); duelResult();
-}
-function duelResult(){
-  stopTimers();
-  const w=DUEL.winner, st=DUEL.state;
-  const iWin = DUEL.online? w===DUEL.me : true;
-  if(iWin){ sWin(); confetti(); } else sBad();
-  const title = DUEL.online? (w===DUEL.me?"Победа! 🏆":"Поражение 😅") : "Победа! 🏆";
-  const reasonTxt = DUEL.reason==="timeout"? "соперник не успел придумать ⏰" : "цепочка доведена до цели 🪜";
-  const score = DUEL.game==="chain"
-    ? `${duelEsc(DUEL.names[0])}: ${st.counts[0]} · ${duelEsc(DUEL.names[1])}: ${st.counts[1]}`
-    : `${duelEsc(DUEL.names[0])}: ${st.moves[0]} ходов · ${duelEsc(DUEL.names[1])}: ${st.moves[1]} ходов`;
-  showOverlay(`<h2>${title}</h2>
-    <div class="hand" style="font-size:28px">${DUEL.names[w]} побеждает!</div>
-    <p class="note">${reasonTxt}</p><p class="note">${score}</p>
-    <div class="ov-btns">
-      <button class="btn green" onclick="duelRematch()">реванш 🔁</button>
-      <button class="btn" onclick="duelExit()">выйти</button>
-    </div>`);
-}
-function duelRematch(){
-  hideOverlay(); DUEL.winner=null; DUEL.typed=""; DUEL.sel=null;
-  if(DUEL.online){ DUEL.waitingRematch=true; wsSend({t:"rematch"}); }
-  else startHotseat();
-}
-function duelExit(){
-  hideOverlay(); stopTimers();
-  if(DUEL.ws){ try{DUEL.ws.close();}catch(e){} DUEL.ws=null; }
-  DUEL.online=false; show("scr-menu"); renderMenu();
-}
-document.addEventListener("keydown",e=>{
-  if(cur==="scr-chain-duel"&&DUEL){ const k=e.key.toUpperCase();
-    if(k.length===1&&/[А-ЯЁ]/.test(k)) duelKey(k==="Ё"?"Е":k);
-    else if(e.key==="Backspace") duelDel();
-    else if(e.key==="Enter") duelChainSubmit(); }
-  else if(cur==="scr-ladder-duel"&&DUEL){ const k=e.key.toUpperCase();
-    if(LETTERS.includes(k)&&k.length===1) duelLdKey(k);
-    else if(e.key==="Backspace") duelLdUndo(); }
-});
-
+const HM_WORDS=[["АРБУЗ","Полосатая ягода с красной мякотью."],["БЕЛКА","Рыжий зверёк, который прыгает по деревьям."],["ВОРОНА","Чёрная птица с громким карканьем."],["ГИТАРА","Музыкальный инструмент со струнами."],["ДЕРЕВО","Растение со стволом и ветками."],["ЗАМОК","Им запирают дверь; ещё так называют крепость."],["КАРМАН","Часть одежды для мелочей."],["КОМАР","Маленькое насекомое, которое кусается."],["ЛИМОН","Жёлтый кислый цитрус."],["МОЛОТОК","Инструмент, которым забивают гвозди."],["ОБЛАКО","Белая или серая масса в небе."],["ПИРОГ","Выпечка с начинкой."],["РАДУГА","Цветная дуга в небе после дождя."],["САМОЛЕТ","Летательный аппарат с крыльями."],["ТЕЛЕФОН","Устройство для звонков."],["ЧЕРЕПАХА","Животное с панцирем."]];
+let HM=null;const HM_PARTS=['<line x1="20" y1="108" x2="150" y2="108"/>','<line x1="48" y1="108" x2="48" y2="12"/>','<line x1="48" y1="12" x2="118" y2="12"/>','<line x1="118" y1="12" x2="118" y2="27"/>','<circle cx="118" cy="38" r="11"/>','<line x1="118" y1="49" x2="118" y2="78"/>','<line x1="118" y1="57" x2="100" y2="68"/>','<line x1="118" y1="57" x2="136" y2="68"/>'];
+function startHangman(){let x=HM_WORDS[Math.floor(Math.random()*HM_WORDS.length)];HM={word:x[0],clue:x[1],used:new Set(),wrong:0,done:false};show("scr-hangman");renderHangman()}
+function renderHangman(){if(!HM)return;document.getElementById("hmProgress").textContent="ошибки: "+HM.wrong+" из 7";document.getElementById("hmClue").textContent="Подсказка: "+HM.clue;document.getElementById("hmWord").innerHTML=HM.word.split("").map(c=>'<div class="hm-letter">'+(HM.used.has(c)||HM.done?c:"")+'</div>').join("");document.getElementById("hmDrawing").innerHTML='<svg class="hm-svg" viewBox="0 0 170 120" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round">'+HM_PARTS.slice(0,HM.wrong).join("")+'</svg>';document.getElementById("hmKeyboard").innerHTML=KB_ROWS.map(row=>'<div class="kb-row">'+row.split("").map(c=>'<button class="key hm-key '+(HM.used.has(c)?"used":"")+'" '+(HM.used.has(c)||HM.done?"disabled":"")+' onclick="hmGuess(\''+c+'\')">'+c+'</button>').join("")+'</div>').join("")}
+function hmGuess(c){if(!HM||HM.done||HM.used.has(c))return;HM.used.add(c);if(!HM.word.includes(c))HM.wrong++;sTap();renderHangman();if(HM.word.split("").every(x=>HM.used.has(x))){HM.done=true;renderHangman();sWin();confetti();hmFinish(true)}else if(HM.wrong>=7){HM.done=true;renderHangman();sBad();hmFinish(false)}}
+function hmFinish(win){showOverlay('<h2>'+(win?'Угадал! 🎉':'Не угадал 😅')+'</h2><div class="hand" style="font-size:30px">'+HM.word+'</div><p class="note">'+(win?'Отличная работа!':'Загаданное слово: '+HM.word)+'</p>'+wordInfoButton(HM.word)+'<div class="ov-btns"><button class="btn green" onclick="hideOverlay();startHangman()">ещё слово</button><button class="btn" onclick="hideOverlay();show(\'scr-bunch-mode\')">в меню</button></div>')}
+const CW_DATA={across:[{n:1,r:0,c:0,w:"КОТ",clue:"Домашний питомец, который ловит мышей.",dir:"across"},{n:4,r:2,c:0,w:"РАК",clue:"Речное членистоногое с клешнями.",dir:"across"}],down:[{n:2,r:0,c:1,w:"ОСА",clue:"Полосатое насекомое с жалом.",dir:"down"},{n:3,r:0,c:2,w:"ТОК",clue:"Поток электричества.",dir:"down"}]};
+let CW=null;
+function startCrossword(){let grid={};[...CW_DATA.across,...CW_DATA.down].forEach(e=>e.w.split("").forEach((ch,i)=>{let r=e.r+(e.dir==="down"?i:0),c=e.c+(e.dir==="down"?0:i),k=r+","+c;if(!grid[k])grid[k]={r,c,answer:ch,letter:"",numbers:[]};if(i===0)grid[k].numbers.push(e.n)}));CW={data:CW_DATA,grid,active:CW_DATA.across[0],pos:0,done:false};show("scr-crossword");renderCrossword()}
+function cwCells(e){return e.w.split("").map((_,i)=>CW.grid[(e.r+(e.dir==="down"?i:0))+","+(e.c+(e.dir==="down"?0:i))])}
+function cwSelect(dir,n){if(!CW||CW.done)return;CW.active=CW.data[dir].find(e=>e.n===n);CW.pos=0;renderCrossword()}
+function renderCrossword(){if(!CW)return;let active=new Set(cwCells(CW.active).map(x=>x.r+","+x.c));document.getElementById("cwGrid").innerHTML=Array.from({length:3},(_,r)=>Array.from({length:3},(_,c)=>{let x=CW.grid[r+","+c];if(!x)return '<div class="cw-cell block"></div>';return '<div class="cw-cell '+(active.has(r+","+c)?"active":"")+'"><span class="cw-num">'+x.numbers.join("/")+'</span>'+x.letter+'</div>'}).join("")).join("");let mk=d=>CW.data[d].map(e=>'<button class="cw-clue '+(CW.active===e?"active":"")+'" onclick="cwSelect(\''+d+'\','+e.n+')"><b>'+e.n+'.</b> '+e.clue+'</button>').join("");document.getElementById("cwAcross").innerHTML=mk("across");document.getElementById("cwDown").innerHTML=mk("down");document.getElementById("cwProgress").textContent=[...CW.data.across,...CW.data.down].filter(e=>cwCells(e).every(x=>x.letter===x.answer)).length+" из 4 слов";document.getElementById("cwKeyboard").innerHTML=KB_ROWS.map(row=>'<div class="kb-row">'+row.split("").map(c=>'<button class="key" onclick="cwKey(\''+c+'\')">'+c+'</button>').join("")+'</div>').join("")+'<div class="kb-row"><button class="key wide" onclick="cwDel()">⌫</button><button class="key wide" onclick="cwCheck()">✓ проверить</button></div>'}
+function cwKey(c){if(!CW||CW.done)return;let cells=cwCells(CW.active);if(CW.pos>=cells.length)return;cells[CW.pos].letter=c;CW.pos=Math.min(CW.pos+1,cells.length-1);renderCrossword()}
+function cwDel(){if(!CW||CW.done)return;let cells=cwCells(CW.active);CW.pos=Math.max(0,CW.pos-1);cells[CW.pos].letter="";renderCrossword()}
+function cwCheck(){if(!CW||CW.done)return;let entries=[...CW.data.across,...CW.data.down];if(!entries.every(e=>cwCells(e).every(x=>x.letter===x.answer))){say("Пока есть пустые клетки или ошибки.");sBad();return}CW.done=true;sWin();confetti();showOverlay('<h2>Кроссворд решён! 🧩</h2><p class="note">Все слова на своих местах!</p><div class="ov-btns"><button class="btn green" onclick="hideOverlay();startCrossword()">ещё раз</button><button class="btn" onclick="hideOverlay();show(\'scr-bunch-mode\')">в меню</button></div>')}
 </script>
 </body>
 </html>
