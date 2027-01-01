@@ -1,0 +1,9 @@
+﻿*.tar.gz
+*.zip
+*.7z
+get-pip.py
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+Desktop.ini
