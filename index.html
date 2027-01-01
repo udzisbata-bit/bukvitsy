@@ -139,7 +139,7 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
 .fw-grid{display:grid;grid-template-columns:repeat(8,40px);gap:3px;}
 .fw-cell{width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-family:'Caveat',cursive;font-size:26px;font-weight:700;background:rgba(255,255,255,.65);border:1.5px solid var(--grid);border-radius:3px;cursor:pointer;user-select:none;}
 .fw-cell.sel{border:2px dashed var(--red);border-radius:50%;color:var(--red);}
-.fw-cell.found{color:#a8a394;}
+.fw-cell.found{color:#a8a394;}.fw-cell.hint{background:#fff0a8;border:2px solid var(--green);box-shadow:0 0 0 3px rgba(70,150,90,.18);animation:fwHintPulse .65s ease-in-out infinite alternate;}@keyframes fwHintPulse{from{transform:scale(1)}to{transform:scale(1.07)}}
 .fw-svg{position:absolute;inset:0;pointer-events:none;}
 .fw-list{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0;}
 .fw-word{font-family:'Caveat',cursive;font-size:20px;border:1.5px dashed var(--ink-soft);border-radius:8px;padding:1px 10px;color:var(--ink-soft);}
@@ -387,13 +387,14 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
 
   <!-- FILWORD -->
   <div class="screen" id="scr-filword">
-    <div class="scorebar"><span id="fwTime"></span><button class="btn small" onclick="startFilword()">🔄 новая сетка</button></div>
+    <div class="scorebar"><span id="fwTime"></span><button class="btn small green" id="fwHintBtn" onclick="fwHint()">💡 подсказка (3)</button><button class="btn small" onclick="startFilword()">🔄 новая сетка</button></div>
     <div class="fw-wrap">
       <div class="fw-grid" id="fwGrid"></div>
       <svg class="fw-svg" id="fwSvg"></svg>
     </div>
     <div class="fw-list" id="fwList"></div>
-    <p class="note" style="text-align:center">Ткни первую букву слова, потом последнюю. Слово может идти в любую сторону.</p>
+    <p class="note" id="fwHintMsg" style="text-align:center">Найди 7 спрятанных слов из списка. Случайные слова и имена на поле не засчитываются.</p>
+    <p class="note" style="text-align:center">Нажми первую букву слова, затем последнюю. Слова идут по прямой: горизонтально, вертикально или по диагонали.</p>
   </div>
 
   <div class="screen" id="scr-hangman">
@@ -853,6 +854,7 @@ function nbEnd(){
 let FW=null;
 const FW_DIRS=[[1,0],[0,1],[1,1],[1,-1]];
 function startFilword(){
+  if(FW&&FW.hintTimer) clearTimeout(FW.hintTimer);
   const N=8;
   const pool=[...COMMON].filter(w=>w.length>=3&&w.length<=5).sort(()=>Math.random()-.5);
   const words=[]; const grid=Array.from({length:N},()=>Array(N).fill(null));
@@ -875,7 +877,7 @@ function startFilword(){
   }
   const fill="ОЕАИНСРТЛВКМДПУЯЫЬГЗБЧЙХЖШЮЦЩЭФ";
   for(let r=0;r<N;r++)for(let c=0;c<N;c++) if(!grid[r][c]) grid[r][c]=fill[Math.floor(Math.random()*fill.length)];
-  FW={N,grid,words,sel:null,t0:Date.now(),lines:[]};
+  FW={N,grid,words,sel:null,t0:Date.now(),lines:[],hints:3,hintCells:[],hintTimer:null};
   show("scr-filword");
   every(500,()=>{ if(FW) document.getElementById("fwTime").textContent="время: "+Math.floor((Date.now()-FW.t0)/1000)+" с"; });
   renderFW();
@@ -885,13 +887,27 @@ function renderFW(){
   g.innerHTML=FW.grid.map((row,r)=>row.map((c,ci)=>{
     const idx=r*FW.N+ci;
     const found=FW.words.some(w=>w.found&&w.cells.some(([rr,cc])=>rr===r&&cc===ci));
-    return `<div class="fw-cell ${found?"found":""} ${FW.sel===idx?"sel":""}" onclick="fwClick(${idx})">${c}</div>`;
+    const hinted=FW.hintCells.some(([rr,cc])=>rr===r&&cc===ci);
+    return `<div class="fw-cell ${found?"found":""} ${hinted?"hint":""} ${FW.sel===idx?"sel":""}" onclick="fwClick(${idx})">${c}</div>`;
   }).join("")).join("");
   document.getElementById("fwList").innerHTML=FW.words.map(w=>`<span class="fw-word ${w.found?"done":""}">${w.found?w.w:"▢".repeat(w.w.length)}</span>`).join("");
   const svg=document.getElementById("fwSvg");
   const cellW=window.innerWidth<=430?37:43;
   svg.setAttribute("width",FW.N*cellW); svg.setAttribute("height",FW.N*cellW);
   svg.innerHTML=FW.lines.map(l=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" stroke="#c94f4f" stroke-width="3" stroke-linecap="round" opacity=".65" stroke-dasharray="7 3"/>`).join("");
+  const hb=document.getElementById("fwHintBtn"); if(hb){hb.textContent="💡 подсказка ("+FW.hints+")";hb.disabled=FW.hints<=0;}
+}
+function fwHint(){
+  if(!FW||FW.hints<=0) return;
+  const target=FW.words.find(w=>!w.found);
+  if(!target) return;
+  FW.hints--;
+  if(FW.hintTimer) clearTimeout(FW.hintTimer);
+  FW.hintCells=target.cells;
+  const msg=document.getElementById("fwHintMsg");
+  if(msg) msg.textContent="Подсказка: слово из "+target.w.length+" букв, начинается на «"+target.w[0]+"». Жёлтым подсвечен весь путь.";
+  sTap(); renderFW();
+  FW.hintTimer=setTimeout(()=>{if(FW){FW.hintCells=[];renderFW();}},3500);
 }
 function fwClick(idx){
   if(!FW) return;
