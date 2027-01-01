@@ -166,7 +166,7 @@ function renderDuel(){
 function badge(i){
   const st=DUEL.state, active=st.turn===i&&DUEL.winner===null;
   const cnt=DUEL.game==="chain"?st.counts[i]:st.moves[i];
-  return `<span class="chip ${active?"found":""}" style="${active?"border-color:var(--red);color:var(--red)":""}">${active?"▶ ":"}${DUEL.names[i]} · ${cnt}</span>`;
+  return `<span class="chip ${active?"found":""}" style="${active?"border-color:var(--red);color:var(--red)":""}">${active?"▶ ":""}${duelEsc(DUEL.names[i])} · ${cnt}</span>`;
 }
 function renderChainDuel(){
   const st=DUEL.state;
