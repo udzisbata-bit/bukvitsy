@@ -1,0 +1,53 @@
+
+  <!-- DUEL SETUP -->
+  <div class="screen" id="scr-duel-setup">
+    <p class="note" id="dsRules"></p>
+    <div class="rowlabel">формат:</div>
+    <div class="kb-row" style="gap:8px">
+      <button class="btn small" id="fmtHot" onclick="setFormat('hotseat')">📱 по очереди</button>
+      <button class="btn small" id="fmtOn" onclick="setFormat('online')">🌐 онлайн</button>
+    </div>
+    <div id="dsLen">
+      <div class="rowlabel">длина слов:</div>
+      <div class="kb-row" style="gap:8px">
+        <button class="btn small lenchip" id="len3" onclick="setLen(3)">3 буквы</button>
+        <button class="btn small lenchip" id="len4" onclick="setLen(4)">4 буквы</button>
+        <button class="btn small lenchip" id="len5" onclick="setLen(5)">5 букв</button>
+      </div>
+    </div>
+    <div class="rowlabel">имена:</div>
+    <div id="dsNames"></div>
+    <div id="dsActions" style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"></div>
+  </div>
+
+  <!-- LOBBY -->
+  <div class="screen" id="scr-lobby">
+    <div id="lobbyBody" style="text-align:center;margin-top:20px"></div>
+  </div>
+
+  <!-- CHAIN DUEL -->
+  <div class="screen" id="scr-chain-duel">
+    <div class="scorebar" id="cdBadges"></div>
+    <div class="timerbar"><div class="fill" id="cdTimer"></div></div>
+    <div class="rowlabel" id="cdPrompt"></div>
+    <div class="wordrow chain-last" id="cdLast"></div>
+    <div class="rowlabel">слово:</div>
+    <div class="wordrow inputrow" id="cdInput"></div>
+    <div class="kb" id="kbChainDuel"></div>
+    <div class="rowlabel" style="margin-top:10px">уже было:</div>
+    <div class="used" id="cdUsed"></div>
+  </div>
+
+  <!-- LADDER DUEL -->
+  <div class="screen" id="scr-ladder-duel">
+    <div class="rowlabel">цель:</div>
+    <div class="wordrow" id="lduTarget"></div>
+    <div class="timerbar" id="lduTimerWrap"><div class="fill" id="lduTimer"></div></div>
+    <div class="rowlabel" id="lduTurn"></div>
+    <div id="lduPanels"></div>
+    <div class="ladder-bar">
+      <span class="counter" id="lduInfo"></span>
+      <button class="btn small" onclick="duelLdUndo()">↩ откат</button>
+    </div>
+    <div class="kb" id="kbLadderDuel"></div>
+  </div>

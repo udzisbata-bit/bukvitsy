@@ -1,0 +1,238 @@
+
+/* ================= DUELS (2 players) ================= */
+TITLES["scr-duel-setup"]="Дуэль"; TITLES["scr-lobby"]="Комната";
+TITLES["scr-chain-duel"]="Цепочка · дуэль"; TITLES["scr-ladder-duel"]="Лестница · дуэль";
+BACK["scr-duel-setup"]="scr-menu"; BACK["scr-lobby"]="scr-duel-setup";
+BACK["scr-chain-duel"]="scr-duel-setup"; BACK["scr-ladder-duel"]="scr-duel-setup";
+const DUEL_PAIRS={3:[],4:[],5:[]};
+for(const l of DATA.levels){ if(!l.boss) DUEL_PAIRS[l.start.length].push([l.start,l.end]); }
+for(const l of DATA.daily){ DUEL_PAIRS[l.start.length].push([l.start,l.end]); }
+let DUEL=null;
+function openDuelSetup(game){
+  DUEL={game,format:"hotseat",len:4,names:["Игрок 1","Игрок 2"],me:0,ws:null,code:null,
+        state:null,winner:null,reason:null,typed:"",sel:null,online:false};
+  show("scr-duel-setup"); renderDuelSetup();
+}
+function setFormat(f){ DUEL.format=f; sTap(); renderDuelSetup(); }
+function setLen(n){ DUEL.len=n; sTap(); renderDuelSetup(); }
+function renderDuelSetup(){
+  document.getElementById("dsRules").innerHTML = DUEL.game==="chain"
+    ? "Дуэль словами: новое слово на последнюю букву прошлого. Кто не придумал за 30 секунд — проиграл. Слова не повторяются."
+    : "Гонка превращений: у обоих одно слово-старт и одно слово-цель. Меняй по одной букве, все слова — настоящие. Кто первым дойдёт до цели — победил.";
+  document.getElementById("fmtHot").classList.toggle("green", DUEL.format==="hotseat");
+  document.getElementById("fmtOn").classList.toggle("green", DUEL.format==="online");
+  document.getElementById("dsLen").style.display = DUEL.game==="ladder"?"":"none";
+  for(const n of [3,4,5]) document.getElementById("len"+n).classList.toggle("green", DUEL.len===n);
+  const nm=document.getElementById("dsNames");
+  if(DUEL.format==="hotseat"){
+    nm.innerHTML=`<div class="kb-row" style="gap:8px">
+      <input id="name0" class="key wide" style="max-width:none;flex:1;font-size:20px" value="${DUEL.names[0]}" oninput="DUEL.names[0]=this.value.slice(0,14)||'Игрок 1'">
+      <input id="name1" class="key wide" style="max-width:none;flex:1;font-size:20px" value="${DUEL.names[1]}" oninput="DUEL.names[1]=this.value.slice(0,14)||'Игрок 2'"></div>`;
+  } else {
+    nm.innerHTML=`<input id="name0" class="key wide" style="max-width:none;width:100%;font-size:20px" value="${DUEL.names[0]}" oninput="DUEL.names[0]=this.value.slice(0,14)||'Игрок 1'">`;
+  }
+  const ac=document.getElementById("dsActions");
+  if(DUEL.format==="hotseat"){
+    ac.innerHTML=`<button class="btn green" onclick="startHotseat()">начать дуэль ▶</button>`;
+  } else {
+    ac.innerHTML=`<button class="btn green" onclick="wsCreate()">создать комнату</button>
+                  <button class="btn" onclick="wsJoinScreen()">войти по коду</button>`;
+  }
+}
+/* ----- online ----- */
+function wsUrl(){ return (location.protocol==="https:"?"wss://":"ws://")+location.host+"/ws"; }
+function wsConnect(cb){
+  if(!location.host){ say("Онлайн работает только через сервер (запусти server.py)"); return; }
+  try{ DUEL.ws=new WebSocket(wsUrl()); }catch(e){ say("Не удалось подключиться"); return; }
+  DUEL.ws.onopen=()=>{ cb&&cb(); };
+  DUEL.ws.onmessage=e=>{ try{ wsMsg(JSON.parse(e.data)); }catch(err){} };
+  DUEL.ws.onerror=()=>{ say("Сервер недоступен 😕"); };
+  DUEL.ws.onclose=()=>{ if(DUEL&&DUEL.online&&(cur==="scr-chain-duel"||cur==="scr-ladder-duel")) say("Связь потеряна"); };
+}
+function wsSend(o){ if(DUEL.ws&&DUEL.ws.readyState===1) DUEL.ws.send(JSON.stringify(o)); }
+function wsCreate(){ wsConnect(()=>wsSend({t:"create",game:DUEL.game,len:DUEL.len,name:DUEL.names[0]})); }
+function wsJoinScreen(){ show("scr-lobby"); renderLobby("join"); }
+function renderLobby(mode){
+  const b=document.getElementById("lobbyBody");
+  if(mode==="wait"){
+    b.innerHTML=`<div class="rowlabel">код комнаты — скажи другу:</div>
+      <div class="hand" style="font-size:64px;letter-spacing:10px;color:var(--red)">${DUEL.code}</div>
+      <p class="note">ждём второго игрока…</p>
+      <button class="btn small" onclick="duelExit()">отмена</button>`;
+  } else {
+    b.innerHTML=`<div class="rowlabel">введи код комнаты:</div>
+      <input id="joinCode" class="key wide" style="max-width:none;width:220px;font-size:34px;letter-spacing:8px;text-align:center;text-transform:uppercase" maxlength="4">
+      <div style="margin-top:14px"><button class="btn green" onclick="wsJoin()">войти ▶</button></div>`;
+  }
+}
+function wsJoin(){
+  const c=(document.getElementById("joinCode").value||"").toUpperCase().trim();
+  if(c.length<4){ say("Код из 4 символов"); return; }
+  wsConnect(()=>wsSend({t:"join",code:c,name:DUEL.names[0]}));
+}
+function wsMsg(m){
+  if(m.t==="created"){ DUEL.code=m.code; DUEL.me=0; DUEL.online=true; show("scr-lobby"); renderLobby("wait"); }
+  else if(m.t==="welcome"){
+    DUEL.me=m.you; DUEL.names=m.names; DUEL.state=m.state; DUEL.online=true; DUEL.winner=null;
+    enterDuelScreen(); every(200,duelTick); renderDuel();
+    say(m.you===0?"Ты начинаешь!":"Дуэль началась!");
+  }
+  else if(m.t==="state"){
+    DUEL.state=m.state;
+    if(m.rematch){ DUEL.winner=null; hideOverlay(); every(200,duelTick); }
+    renderDuel();
+  }
+  else if(m.t==="result"){ DUEL.winner=m.winner; DUEL.reason=m.reason; DUEL.state=m.state; renderDuel(); duelResult(); }
+  else if(m.t==="error"){ say(m.msg); sBad(); }
+  else if(m.t==="peer_left"){ say("Соперник вышел 🚪"); stopTimers(); }
+}
+function enterDuelScreen(){
+  if(DUEL.game==="chain"){ show("scr-chain-duel"); buildKB(document.getElementById("kbChainDuel"),"duelKey",[{label:"⌫",fn:"duelDel()"},{label:"✓ сказать",fn:"duelChainSubmit()"}]); }
+  else { show("scr-ladder-duel"); buildKB(document.getElementById("kbLadderDuel"),"duelLdKey"); }
+}
+/* ----- hotseat ----- */
+function startHotseat(){
+  DUEL.online=false; DUEL.winner=null; DUEL.typed=""; DUEL.sel=null;
+  if(DUEL.game==="chain"){
+    DUEL.state={last:null,need:null,used:[],turn:0,deadline:Date.now()+30000,counts:[0,0]};
+  } else {
+    const pool=DUEL_PAIRS[DUEL.len]; const [a,b]=pool[Math.floor(Math.random()*pool.length)];
+    DUEL.state={start:a,end:b,chains:[[a],[a]],moves:[0,0],turn:0,deadline:Date.now()+25000};
+  }
+  enterDuelScreen(); every(200,duelTick); renderDuel();
+}
+function duelActive(){ return DUEL.online? DUEL.me : DUEL.state.turn; }
+function duelTick(){
+  if(!DUEL||!DUEL.state||DUEL.winner!==null) return;
+  const st=DUEL.state;
+  if(DUEL.game==="chain"){
+    const total=30000, left=st.deadline-Date.now();
+    document.getElementById("cdTimer").style.width=Math.max(0,left/total*100)+"%";
+    if(!DUEL.online&&left<=0) endDuel(1-st.turn,"timeout");
+  } else if(!DUEL.online){
+    const total=25000, left=st.deadline-Date.now();
+    document.getElementById("lduTimer").style.width=Math.max(0,left/total*100)+"%";
+    if(left<=0) endDuel(1-st.turn,"timeout");
+  }
+}
+/* ----- chain duel ----- */
+function duelKey(c){ if(DUEL&&canType()) { DUEL.typed+=c; sTap(); renderDuel(); } }
+function duelDel(){ if(DUEL){ DUEL.typed=DUEL.typed.slice(0,-1); sTap(); renderDuel(); } }
+function canType(){ return DUEL.game==="chain" && (DUEL.online? DUEL.state.turn===DUEL.me : true); }
+function duelChainSubmit(){
+  if(!DUEL||DUEL.winner!==null||!canType()) return;
+  const w=DUEL.typed, st=DUEL.state;
+  if(w.length<3){ say("Слово от 3 букв!"); sBad(); return; }
+  if(!ALL.has(w)){ say(w+" — нет такого слова 🙅"); sBad(); return; }
+  if(st.need&&w[0]!==st.need){ say("Нужна буква «"+st.need+"»!"); sBad(); return; }
+  if(st.used.includes(w)){ say("Уже было!"); sBad(); return; }
+  DUEL.typed="";
+  if(DUEL.online){ wsSend({t:"move",word:w}); return; }
+  st.used.push(w); st.last=w; st.need=effLetter(w); st.counts[st.turn]++;
+  st.turn=1-st.turn; st.deadline=Date.now()+30000; sOk(); renderDuel();
+}
+/* ----- ladder duel ----- */
+function duelLdSelect(i){ if(DUEL&&DUEL.winner===null){ DUEL.sel=DUEL.sel===i?null:i; sTap(); renderDuel(); } }
+function duelLdKey(c){
+  if(!DUEL||DUEL.winner!==null||DUEL.sel==null) { if(DUEL&&DUEL.sel==null) say("Ткни букву, которую меняешь ✏️"); return; }
+  const idx=duelActive(), st=DUEL.state, chain=st.chains[idx], cur=chain[chain.length-1];
+  const cand=cur.slice(0,DUEL.sel)+c+cur.slice(DUEL.sel+1);
+  if(cand===cur) return;
+  if(!DICT[cur.length].has(cand)){ say(cand+" — нет такого слова 🙅"); sBad(); return; }
+  if(chain.includes(cand)){ say("Уже было в твоей цепочке!"); sBad(); return; }
+  DUEL.sel=null;
+  if(DUEL.online){ wsSend({t:"move",word:cand}); return; }
+  chain.push(cand); st.moves[idx]++; sOk();
+  if(cand===st.end){ renderDuel(); endDuel(idx,"finish"); return; }
+  st.turn=1-st.turn; st.deadline=Date.now()+25000; renderDuel();
+}
+function duelLdUndo(){
+  if(!DUEL||DUEL.winner!==null) return;
+  const idx=duelActive(), st=DUEL.state;
+  if(st.chains[idx].length<=1) return;
+  DUEL.sel=null;
+  if(DUEL.online){ wsSend({t:"undo"}); return; }
+  st.chains[idx].pop(); st.moves[idx]=Math.max(0,st.moves[idx]-1);
+  st.turn=1-st.turn; st.deadline=Date.now()+25000; sTap(); renderDuel();
+}
+/* ----- render ----- */
+function renderDuel(){
+  if(!DUEL||!DUEL.state) return;
+  if(DUEL.game==="chain") renderChainDuel(); else renderLadderDuel();
+}
+function badge(i){
+  const st=DUEL.state, active=st.turn===i&&DUEL.winner===null;
+  const cnt=DUEL.game==="chain"?st.counts[i]:st.moves[i];
+  return `<span class="chip ${active?"found":""}" style="${active?"border-color:var(--red);color:var(--red)":""}">${active?"▶ ":"}${DUEL.names[i]} · ${cnt}</span>`;
+}
+function renderChainDuel(){
+  const st=DUEL.state;
+  document.getElementById("cdBadges").innerHTML=badge(0)+badge(1);
+  const lastEl=document.getElementById("cdLast");
+  if(st.last){ const ci=st.last.lastIndexOf(effLetter(st.last)); lastEl.innerHTML=tiles(st.last,{circle:ci});
+    document.getElementById("cdPrompt").innerHTML=`слово на букву <b class="hand" style="font-size:26px;color:var(--red)">${st.need}</b> · ход: <b>${DUEL.names[st.turn]}</b>`;
+  } else { lastEl.innerHTML=""; document.getElementById("cdPrompt").innerHTML=`<b>${DUEL.names[st.turn]}</b>, начни с любого слова`; }
+  document.getElementById("cdInput").innerHTML=DUEL.typed?tiles(DUEL.typed):`<div class="tile ghost">?</div>`;
+  document.getElementById("cdUsed").innerHTML=st.used.map(w=>`<span class="chip">${w}</span>`).join("");
+}
+function renderLadderDuel(){
+  const st=DUEL.state, act=duelActive();
+  document.getElementById("lduTarget").innerHTML=tiles(st.end);
+  document.getElementById("lduTimerWrap").style.display=DUEL.online?"none":"";
+  document.getElementById("lduTurn").innerHTML=DUEL.online
+    ? `ты: <b>${DUEL.names[DUEL.me]}</b> · гонка идёт!`
+    : `ход: <b style="color:var(--red)">${DUEL.names[st.turn]}</b> (одно действие за ход)`;
+  document.getElementById("lduPanels").innerHTML=[0,1].map(i=>{
+    const chain=st.chains[i], cur=chain[chain.length-1], prev=chain.length>1?chain[chain.length-2]:null;
+    const mine=i===act;
+    const changed=prev?diffPos(prev,cur):-1;
+    return `<div class="card" style="cursor:default;${mine?"border-color:var(--red)":"opacity:.8"}">
+      <div class="scorebar"><span>${DUEL.names[i]} ${mine?"✏️":""}</span><span>ходов: ${st.moves[i]}</span></div>
+      ${prev?`<div class="note" style="text-align:center">было: ${prev}</div>`:""}
+      <div class="wordrow">${tiles(cur,{click:mine?"duelLdSelect":null,sel:mine?DUEL.sel:null,changed:changed>=0?changed:null})}</div>
+      <div class="note" style="text-align:center">цепочка: ${chain.join(" → ")}</div>
+    </div>`;
+  }).join("");
+  document.getElementById("lduInfo").textContent=DUEL.online?"кто первый дойдёт до цели":"меняй букву или откатывай — ход перейдёт дальше";
+}
+/* ----- result ----- */
+function endDuel(winner,reason){
+  DUEL.winner=winner; DUEL.reason=reason; stopTimers(); renderDuel(); duelResult();
+}
+function duelResult(){
+  stopTimers();
+  const w=DUEL.winner, st=DUEL.state;
+  const iWin = DUEL.online? w===DUEL.me : true;
+  if(iWin){ sWin(); confetti(); } else sBad();
+  const title = DUEL.online? (w===DUEL.me?"Победа! 🏆":"Поражение 😅") : "Победа! 🏆";
+  const reasonTxt = DUEL.reason==="timeout"? "соперник не успел придумать ⏰" : "цепочка доведена до цели 🪜";
+  const score = DUEL.game==="chain"
+    ? `${DUEL.names[0]}: ${st.counts[0]} · ${DUEL.names[1]}: ${st.counts[1]}`
+    : `${DUEL.names[0]}: ${st.moves[0]} ходов · ${DUEL.names[1]}: ${st.moves[1]} ходов`;
+  showOverlay(`<h2>${title}</h2>
+    <div class="hand" style="font-size:28px">${DUEL.names[w]} побеждает!</div>
+    <p class="note">${reasonTxt}</p><p class="note">${score}</p>
+    <div class="ov-btns">
+      <button class="btn green" onclick="duelRematch()">реванш 🔁</button>
+      <button class="btn" onclick="duelExit()">выйти</button>
+    </div>`);
+}
+function duelRematch(){
+  hideOverlay(); DUEL.winner=null; DUEL.typed=""; DUEL.sel=null;
+  if(DUEL.online){ wsSend({t:"rematch"}); }
+  else startHotseat();
+}
+function duelExit(){
+  hideOverlay(); stopTimers();
+  if(DUEL.ws){ try{DUEL.ws.close();}catch(e){} DUEL.ws=null; }
+  DUEL.online=false; show("scr-menu"); renderMenu();
+}
+document.addEventListener("keydown",e=>{
+  if(cur==="scr-chain-duel"&&DUEL){ const k=e.key.toUpperCase();
+    if(k.length===1&&/[А-ЯЁ]/.test(k)) duelKey(k==="Ё"?"Е":k);
+    else if(e.key==="Backspace") duelDel();
+    else if(e.key==="Enter") duelChainSubmit(); }
+  else if(cur==="scr-ladder-duel"&&DUEL){ const k=e.key.toUpperCase();
+    if(LETTERS.includes(k)&&k.length===1) duelLdKey(k);
+    else if(e.key==="Backspace") duelLdUndo(); }
+});
