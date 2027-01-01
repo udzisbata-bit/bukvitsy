@@ -308,7 +308,7 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
     </div>
     <div class="card" onclick="openHangmanSetup()">
       <span class="big">🪢</span><h3>Виселица</h3>
-      <div class="desc">Угадывай слово по буквам. Есть подсказка и семь попыток.</div>
+      <div class="desc">Угадывай слово по буквам. Выбирай сложность и открывай подсказку по желанию.</div>
     </div>
     <div class="card" onclick="startCrossword()">
       <span class="big">🧩</span><h3>Мини-кроссворд</h3>
@@ -370,8 +370,6 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
   <div class="screen" id="scr-bunch-mode">
     <div class="card" onclick="startNabor()"><span class="big">✏️</span><h3>Наборщик</h3><div class="desc">Дано длинное слово. Составь из его букв как можно больше слов за 60 секунд. Буквы можно использовать не чаще, чем они встречаются.</div><span class="best" id="bestNabor"></span></div>
     <div class="card" onclick="startFilword()"><span class="big">🔍</span><h3>Филворд</h3><div class="desc">Слова спрятались в сетке букв — по горизонтали, вертикали и диагонали. Ткни первую и последнюю букву, чтобы вычеркнуть.</div><span class="best" id="bestFilword"></span></div>
-    <div class="card" onclick="startHangman()"><span class="big">🪢</span><h3>Виселица</h3><div class="desc">Угадай слово по буквам. Есть подсказка и семь попыток.</div></div>
-    <div class="card" onclick="startCrossword()"><span class="big">🧩</span><h3>Мини-кроссворд</h3><div class="desc">Заполни сетку по определениям. Слова пересекаются.</div></div>
   </div>
 
   <!-- NABOR -->
@@ -516,7 +514,7 @@ const sWin=()=>{[523,659,784,1047].forEach((f,i)=>tone(f,.18,"triangle",.08,i*.1
 
 /* ---------- screens ---------- */
 const TITLES = {"scr-menu":"Игры про слова","scr-ladder-map":"Лестница слов","scr-ladder":"Лестница слов","scr-chain-mode":"Цепочка","scr-chain":"Цепочка","scr-bunch-mode":"Куча букв","scr-nabor":"Наборщик","scr-filword":"Филворд","scr-hangman":"Виселица","scr-crossword":"Мини-кроссворд"};
-const BACK = {"scr-ladder-map":"scr-menu","scr-ladder":"scr-ladder-map","scr-chain-mode":"scr-menu","scr-chain":"scr-chain-mode","scr-bunch-mode":"scr-menu","scr-nabor":"scr-bunch-mode","scr-filword":"scr-bunch-mode","scr-hangman":"scr-bunch-mode","scr-crossword":"scr-bunch-mode"};
+const BACK = {"scr-ladder-map":"scr-menu","scr-ladder":"scr-ladder-map","scr-chain-mode":"scr-menu","scr-chain":"scr-chain-mode","scr-bunch-mode":"scr-menu","scr-nabor":"scr-bunch-mode","scr-filword":"scr-bunch-mode","scr-hangman":"scr-menu","scr-crossword":"scr-menu"};
 let cur = "scr-menu";
 function show(id){
   stopTimers();
@@ -848,7 +846,7 @@ function nbEnd(){
     <div class="hand" style="font-size:26px">${NB.found.size} ${plural(NB.found.size,"слово","слова","слов")} · ${NB.score} ${plural(NB.score,"очко","очка","очков")}</div>
     <p class="note">рекорд: ${P.naborBest}</p>
     <div class="rowlabel">а ещё можно было:</div><div class="missed">${missed.map(w=>`<span class="chip">${w}</span>`).join("")}</div>
-    <div class="ov-btns"><button class="btn green" onclick="hideOverlay();startNabor()">ещё раз</button><button class="btn" onclick="hideOverlay();show('scr-bunch-mode')">в меню</button></div>`);
+    <div class="ov-btns"><button class="btn green" onclick="hideOverlay();startNabor()">ещё раз</button><button class="btn" onclick="hideOverlay();show('scr-menu')">в меню</button></div>`);
 }
 
 /* ================= FILWORD ================= */
@@ -931,7 +929,7 @@ function fwWin(){
   save(); sWin(); confetti();
   showOverlay(`<h2>Всё вычеркнуто! ✏️</h2><div class="hand" style="font-size:26px">${FW.words.length} слов за ${secs} с</div>
   <p class="note">лучшее время: ${P.filwordBest} с</p>
-  <div class="ov-btns"><button class="btn green" onclick="hideOverlay();startFilword()">ещё сетку</button><button class="btn" onclick="hideOverlay();show('scr-bunch-mode')">в меню</button></div>`);
+  <div class="ov-btns"><button class="btn green" onclick="hideOverlay();startFilword()">ещё сетку</button><button class="btn" onclick="hideOverlay();show('scr-menu')">в меню</button></div>`);
 }
 
 /* ---------- menu / about ---------- */
