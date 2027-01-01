@@ -27,6 +27,10 @@ def now_ms():
 CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
 rooms = {}
 
+def clean_name(value, fallback):
+    value = "".join(ch for ch in str(value or "") if ch.isalnum() or ch in " _-").strip()[:14]
+    return value or fallback
+
 def new_code():
     while True:
         c = "".join(random.choice(CODE_ALPHABET) for _ in range(4))
@@ -143,8 +147,8 @@ async def ws_handler(request):
             ln = m.get("len") if m.get("len") in (3, 4, 5) else 4
             code = new_code()
             room = {"game": game, "len": ln, "players": [ws, None],
-                    "names": [(m.get("name") or "Игрок 1")[:14], "Игрок 2"],
-                    "state": None, "winner": None, "timer": None}
+                    "names": [clean_name(m.get("name"), "Игрок 1"), "Игрок 2"],
+                    "state": None, "winner": None, "timer": None, "rematch_ready": set()}
             rooms[code] = room
             idx = 0
             await send(ws, {"t": "created", "code": code, "you": 0, "game": game, "len": ln})
@@ -157,7 +161,7 @@ async def ws_handler(request):
             room = r
             idx = 1
             room["players"][1] = ws
-            room["names"][1] = (m.get("name") or "Игрок 2")[:14]
+            room["names"][1] = clean_name(m.get("name"), "Игрок 2")
             if room["game"] == "chain":
                 start_chain(room)
             else:
@@ -173,25 +177,29 @@ async def ws_handler(request):
                 st["chains"][idx].pop()
                 st["moves"][idx] = max(0, st["moves"][idx] - 1)
                 await broadcast(room, {"t": "state", "state": st})
-        elif t == "rematch" and room:
-            if room["game"] == "chain":
-                start_chain(room)
+        elif t == "rematch" and room and idx is not None:
+            room["rematch_ready"].add(idx)
+            if room["rematch_ready"] == {0, 1}:
+                room["rematch_ready"].clear()
+                if room["game"] == "chain":
+                    start_chain(room)
+                else:
+                    start_ladder(room)
+                await broadcast(room, {"t": "state", "state": room["state"], "rematch": True})
             else:
-                start_ladder(room)
-            await broadcast(room, {"t": "state", "state": room["state"], "rematch": True})
+                await send(ws, {"t": "waiting_rematch"})
         elif t == "leave":
             break
     # disconnect
-    if room:
+    if room and idx is not None:
         cancel_timer(room)
-        room["players"][idx] = None
         other = room["players"][1 - idx]
         if other is not None:
             await send(other, {"t": "peer_left"})
-        if all(p is None for p in room["players"]):
-            for c, r in list(rooms.items()):
-                if r is room:
-                    del rooms[c]
+        # Close disconnected rooms to avoid orphaned sessions and stale timers.
+        for c, r in list(rooms.items()):
+            if r is room:
+                del rooms[c]
     return ws
 
 async def index(request):
