@@ -188,6 +188,25 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
 .cw-clue.active{border-color:var(--red);background:#fff1e9}
 .word-info{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:3px 4px;padding:0;width:25px;height:25px;min-width:25px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);font:700 16px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.12)}.word-info:active{transform:scale(.92)}
 @media(max-width:430px){.cw-grid{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px)}.cw-cell{font-size:23px}.key{height:42px;font-size:19px}}
+
+/* Ladder: compact phone layout, target above the editable current word */
+#scr-ladder.active{display:flex;flex-direction:column;min-height:calc(100dvh - 104px);gap:0}
+#scr-ladder .rowlabel{margin:3px 0 1px;font-size:18px;line-height:1.05}
+#scr-ladder .ladder-target{margin:0 auto 5px;min-height:43px}
+#scr-ladder .ladder-current{margin:0 auto 4px;min-height:48px}
+#scr-ladder .ladder-current .tile{cursor:pointer}
+#scr-ladder .chain{flex:1;min-height:34px;max-height:none;overflow-y:auto;margin:3px 0 5px;padding:2px 0}
+#scr-ladder .ladder-history-label,#scr-ladder .ladder-history-empty{font:14px Caveat,cursive;color:var(--ink-soft);text-align:center;line-height:1.1}
+#scr-ladder .history-word{margin:1px 0;min-height:28px;gap:3px}
+#scr-ladder .history-word .tile.mini{width:27px;height:27px;font-size:19px}
+#scr-ladder .arrow{display:inline-block;margin:0 3px;color:var(--ink-soft);font-size:12px;line-height:1}
+#scr-ladder .ladder-bar{margin:3px 0 5px;gap:5px}
+#scr-ladder .counter{font-size:19px}
+#scr-ladder .ladder-bar .btn.small{font-size:17px;padding:3px 9px}
+#scr-ladder .kb{margin-top:auto;padding-top:3px;gap:4px}
+#scr-ladder .kb-row{gap:4px}
+#scr-ladder .key{height:39px;font-size:21px;border-radius:9px 4px 8px 4px}
+@media(max-height:740px){#scr-ladder.active{min-height:calc(100dvh - 88px)}#scr-ladder .key{height:35px;font-size:19px}#scr-ladder .ladder-current{min-height:42px}#scr-ladder .ladder-bar{margin:2px 0 3px}}
 </style>
 </head>
 <body>
@@ -246,10 +265,10 @@ header .title{font-family:'Caveat',cursive;font-size:30px;font-weight:700;flex:1
 
   <!-- LADDER GAME -->
   <div class="screen" id="scr-ladder">
-    <div class="rowlabel">было:</div>
-    <div class="wordrow" id="ldStart"></div>
-    <div class="rowlabel">надо получить:</div>
-    <div class="wordrow" id="ldTarget"></div>
+    <div class="rowlabel ladder-target-label">надо получить:</div>
+    <div class="wordrow ladder-target" id="ldStart"></div>
+    <div class="rowlabel ladder-current-label">меняем сейчас · выбери букву:</div>
+    <div class="wordrow ladder-current" id="ldTarget"></div>
     <div class="chain" id="ldChain"></div>
     <div class="ladder-bar">
       <span class="counter" id="ldMoves"></span>
@@ -533,15 +552,15 @@ function beginLadder(level,id,next){
   renderLadder();
 }
 function renderLadder(){
-  const L=LD.level.start.length;
-  document.getElementById("ldStart").innerHTML=tiles(LD.level.start)+wordInfoButton(LD.level.start);
-  document.getElementById("ldTarget").innerHTML=tiles(LD.level.end)+wordInfoButton(LD.level.end);
+  const cur=LD.chain[LD.chain.length-1];
+  document.getElementById("ldStart").innerHTML=tiles(LD.level.end)+wordInfoButton(LD.level.end);
+  document.getElementById("ldTarget").innerHTML=tiles(cur,{click:"ldSelect",sel:LD.sel,hint:LD.hint})+wordInfoButton(cur);
   const ch=document.getElementById("ldChain");
-  ch.innerHTML=LD.chain.map((w,i)=>{
-    const last=i===LD.chain.length-1;
-    const changed = i>0 ? diffPos(LD.chain[i-1],w) : -1;
-    return (i>0?`<div class="arrow">↓</div>`:"")+`<div class="wordrow" id="ldw${i}">${tiles(w,{click:last?"ldSelect":null,sel:last?LD.sel:null,changed:changed>=0?changed:null,hint:last?LD.hint:null})}</div>`;
-  }).join("");
+  const history=LD.chain.slice(0,-1);
+  ch.innerHTML=history.length?'<div class="ladder-history-label">уже прошли:</div>'+history.map((w,i)=>{
+    const changed=i>0?diffPos(history[i-1],w):-1;
+    return (i>0?'<span class="arrow">↓</span>':'')+'<div class="wordrow history-word">'+tiles(w,{mini:true,changed:changed>=0?changed:null})+'</div>';
+  }).join(""):'<div class="ladder-history-empty">Первое слово появится здесь после хода</div>';
   ch.scrollTop=ch.scrollHeight;
   document.getElementById("ldMoves").innerHTML=`ходы: <b>${LD.moves}</b> · минимум: ${LD.level.min}`;
 }
