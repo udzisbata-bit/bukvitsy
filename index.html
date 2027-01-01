@@ -863,7 +863,7 @@ renderMenu();
 
 const WORD_CACHE_KEY="bukvitsy-word-meanings-v1";
 let WORD_CACHE={};try{WORD_CACHE=JSON.parse(localStorage.getItem(WORD_CACHE_KEY)||"{}")}catch(e){}
-function wordInfoButton(w){w=String(w||"").replace(/[^А-ЯЁа-яё]/g,"");return w?'<button type="button" class="word-info" title="Значение слова '+w+'" aria-label="Значение слова '+w+'" onclick="showWordMeaning(\\''+w+'\\')">ⓘ</button>':""}
+function wordInfoButton(w){w=String(w||"").replace(/[^А-ЯЁа-яё]/g,"");return w?'<button type="button" class="word-info" data-word="'+w+'" title="Значение слова '+w+'" aria-label="Значение слова '+w+'" onclick="showWordMeaning(this.dataset.word)">ⓘ</button>':""}
 async function showWordMeaning(w){
  const key=String(w||"").toLowerCase().replace(/ё/g,"е").trim();if(!key)return;
  showOverlay('<h2>📖 '+key.toUpperCase()+'</h2><p class="note">Ищу значение…</p><div class="ov-btns"><button class="btn small" onclick="hideOverlay()">закрыть</button></div>');
