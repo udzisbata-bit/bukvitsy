@@ -1,0 +1,6405 @@
+{
+  "schemaVersion": 1,
+  "language": "ru",
+  "normalization": "uppercase; Ё normalized to Е for matching; preserve display spelling when definitions are added",
+  "profiles": {
+    "child": {
+      "label": "Ребёнок",
+      "description": "Знакомые бытовые слова для простых семейных игр.",
+      "wordCount": 36
+    },
+    "adult": {
+      "label": "Взрослый",
+      "description": "Современная повседневная лексика; базовый режим по умолчанию.",
+      "wordCount": 575
+    },
+    "student": {
+      "label": "Студент",
+      "description": "Расширенная культурная, учебная и общественная лексика. Наполняется после редакторской проверки.",
+      "wordCount": 0
+    },
+    "scientist": {
+      "label": "Учёный",
+      "description": "Научные и профессиональные термины. Наполняется после проверки значений и областей применения.",
+      "wordCount": 0
+    }
+  },
+  "policy": {
+    "include": [
+      "нейтральные современные слова",
+      "реальные разговорные слова и сленг с пометой регистра",
+      "общеупотребительные слова разных частей речи в начальной форме",
+      "научные термины в соответствующих профилях"
+    ],
+    "exclude": [
+      "случайные буквосочетания и ошибки",
+      "обрезанные фрагменты слов",
+      "имена собственные без отдельного игрового режима",
+      "случайные падежные и числовые формы, если это не отдельное правило игры"
+    ],
+    "note": "Длина слова сама по себе не определяет сложность. Неизвестные кандидаты не попадают в игровые профили до проверки."
+  },
+  "words": [
+    {
+      "word": "АВТОР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "АГЕНТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "АДРЕС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "АНГЕЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "АРЕСТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "АРМИЯ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БАК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БАЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БАНДА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БАНКА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БАР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БЕРЕГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БЕС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БИЛЕТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БИТВА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БЛЕФ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БЛОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БЛЮДО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БОБ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БОГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БОМБА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БОР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БОРТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БРАК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БРАТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "БЫК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВЕС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВЕТЕР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВЕЧЕР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВИДЕО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВИЗИТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВОДА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВОИН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВОЙНА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВОЛК",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВОЛОС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВРАГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВРАЧ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВРЕД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВРЕМЯ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВЫБОР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВЫЗОВ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВЫХОД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ВЯЗ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГАЗ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГАРАЖ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГЕНИЙ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГЕРОЙ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГИМН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГЛАВА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГЛАЗ",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГНЕВ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГОД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГОЛОС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГОЛЬФ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГОРА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГОРЕ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГОРЛО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГОРОД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГОСТЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГРАФ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГРЕХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГРИМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГРОБ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГРОМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГРУДЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГРУЗ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГРЯЗЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ГУСЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДАНЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДАР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДАТА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДВЕРЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДВОР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДЕВА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДЕД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДЕЛО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДЕМОН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДЕНЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДЕТКА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДЖАЗ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДЖЕМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДИВАН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДИСК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДОБРО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДОЖДЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДОЗА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДОЛГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДОЛЯ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДОМ",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДОННА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДОСЬЕ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДОЧКА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДОЧЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДРУГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДРЯНЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДУБ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДУРАК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДУХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДУША",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДУЭТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДЫМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ДЫРА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЕВРЕЙ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЖАР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЖАРА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЖЕНА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЖЕНИХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЖЕСТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЖИВОЙ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЖИВОТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЖИЗНЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЖИЛА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЖИМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЖИР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЖУК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЖЮРИ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗАКАЗ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗАКОН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗАЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗАЛОГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗАМОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗАПАД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗАПАХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗВЕРЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗЕВ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗЕМЛЯ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗНАТЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗОБ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗОВ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗОМБИ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗОНА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЗУБ",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ИВА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ИГЛА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ИГРА",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ИГРОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ИДИОТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЙОД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КАДР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КАНАЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КАРА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КАРЛА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КАРТА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КАША",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КИНО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КИТ",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КЛАД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КЛАН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КЛАСС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КЛЕЙ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КЛОН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КЛУБ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КЛЮЧ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КНИГА",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОЗА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОЗЕЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОНЕЦ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОНЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОПИЯ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОРА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОРМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОРТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОСТЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОТ",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОФЕ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КОШКА",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КРАЙ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КРАН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КРЕМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КРЕСТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КРИК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КРОВЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КРОТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КРУГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КРЫСА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КРЫША",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КРЮК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КУЗЕН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КУРОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КУСОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КУХНЯ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "КУЧА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛАК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛЕВ",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛЕД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛЕН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛЕНЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛЕС",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛЕТО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛЕЩ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛИДЕР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛИНИЯ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛИСА",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛИСТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛИФТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛИЦО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛОБ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛОДКА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛОМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛОРД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛОСЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛУГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛУК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛУНА",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЛУЧ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАДАМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАЗЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАЙ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАЙКА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАЙОР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАК",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАЛЫШ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАМА",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАРГО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАРКА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАРШ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАТЧ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МАЯК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕНЮ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕРА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕСТО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕСТЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕСЬЕ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕСЯЦ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕТОД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕТРО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕЧ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕЧТА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЕШОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МИГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МИНА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МИР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МИФ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МОДА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МОЗГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МОР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МОРГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МОРЕ",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МОСТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МОТИВ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МОТОР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МОХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МРАК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МУЖИК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МУЗЕЙ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МУЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МУСОР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МУХА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЫЛО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЫС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЫСЛЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЫШЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЯСО",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "МЯЧ",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НАБОР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НАДЕЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НАРОД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НАУКА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НЕБО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НИЗ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НИТЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НОВОЕ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НОГА",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НОЖ",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НОЛЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НОМЕР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НОРА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НОС",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НОЧЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НРАВ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "НЯНЯ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОБЕД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОБЕТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОБМАН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОБМЕН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОБРАЗ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОБУВЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОБЫСК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОГОНЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОЗЕРО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОКЕАН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОПЫТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОРДЕР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОРЕЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОРЕХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОСЕЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОСЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОТВЕТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОТДЕЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОТДЫХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОТЕЛЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОТЕЦ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОТКАЗ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОТРЯД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОТЧЕТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОФИС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ОХОТА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПАКЕТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПАЛЕЦ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПАР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПАРК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПАУК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПАЦАН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЕНА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЕРЕД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЕС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЕСНЯ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЕЧЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПИВО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПИК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПИЛА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПИЛОТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПИР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПИРОГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПИРС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПИЩА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЛАН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЛАЧ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЛАЩ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЛЕН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЛЕЧО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЛОД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЛОТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЛОТЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЛЮС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЛЯЖ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОБЕГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОВОД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОГИБ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОЕЗД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОЖАР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОЗА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОЗОР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОИСК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОЛЕ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОЛК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОЛОН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОП",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОРА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОРТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОСОЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОСТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОХОД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОЭТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПОЯС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПРАВО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПРАХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПРИЕМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПРИЗ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПРИНЦ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПРИЮТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПРУД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПСИХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПТИЦА",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПУД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПУЛЬС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПУЛЯ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПУНКТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПУТЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПУХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЫЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЫЛЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЮРЕ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ПЯТНО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РАГУ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РАДИО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РАЗОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РАЗУМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РАЙОН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РАК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РАНА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РАСА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РЕЖИМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РЕЙД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РЕЙС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РЕКА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РИНГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РИС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РИСК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РИТМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РОБОТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РОВ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РОГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РОД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РОЗА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РОЙ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РОЛЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РОМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РОМАН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РОСТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РОТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РОТА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РУКА",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РУЛЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РЫБА",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РЫНОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "РЯД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "САГА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "САД",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "САЛАТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "САХАР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СВЕТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СВЯЗЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЕВ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЕВЕР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЕЗОН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЕЙФ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЕМЬЯ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЕТЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СИЛА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СКЛАД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СКОТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЛАВА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЛЕД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЛОВО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЛОЙ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЛОН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЛУХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СМЕНА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СМЕХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СМОГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СМЫСЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СНЕГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СОВА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СОВЕТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СОК",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СОЛЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СОМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СОН",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СОР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СОСЕД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СОУС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СОЮЗ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СПОР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СПОРТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СРОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СРЫВ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТАТЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТАЯ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТВОЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТЕН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТЕНА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТЕР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТИЛЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТИХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТОЛ",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТОН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТОП",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТРАХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТУК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТУЛ",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СТЫД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СУД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СУДЬЯ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СУК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СУМКА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СУММА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СУП",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЦЕНА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЧЕТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЪЕМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЫН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЫНОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "СЫР",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТАЗ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТАЙМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТАЙНА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТАКСИ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТАНЕЦ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТАРА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТВАРЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТЕАТР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТЕКСТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТЕЛО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТЕМП",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТЕНЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТЕПЛО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТЕСТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТЕЧЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТИГР",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТИНА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТИР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТОВАР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТОЛПА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТОМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТОРТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТОСТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТОЧКА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТРАТА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТРЕК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТРИП",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТРОЙ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТРОН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТРОС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТРУД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТРУП",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТРУС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТРЮК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТУЗ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТУПИК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТУРА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТЫЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ТЬМА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "УДАЧА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "УКОЛ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "УЛЕЙ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "УЛИЦА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "УЛОВ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "УРОД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "УРОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "УРОН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "УСПЕХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "УХА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "УХО",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "УЩЕРБ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ФАНАТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ФЕН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ФИЛЬМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ФИРМА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ФЛАГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ФЛОТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ФОКУС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ФОН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ФОРМА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ХАМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ХВОСТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ХЛАМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ХЛЕБ",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ХОББИ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ХОД",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ХОР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ХРАМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЦЕЛОЕ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЦЕНТР",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЦЕХ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЧАН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЧАС",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЧЕК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЧЕРЕП",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЧЕРТА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЧЕСТЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЧИЖ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЧУБ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШАГ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШАР",
+      "profiles": [
+        "child",
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШЕРИФ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШКОЛА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШЛЕМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШЛЮЗ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШЛЮХА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШЛЯПА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШОВ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШОК",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШОССЕ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШПИОН",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШТОРМ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШТУКА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШУТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ШУТКА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЩИТ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЭХО",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЮЛА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЯВЬ",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    },
+    {
+      "word": "ЯМА",
+      "profiles": [
+        "adult"
+      ],
+      "status": "approved_seed",
+      "register": "neutral",
+      "topic": null,
+      "definition": null,
+      "source": "existing curated DATA.common; requires editorial definition"
+    }
+  ]
+}
