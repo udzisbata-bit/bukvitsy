@@ -1,0 +1,1348 @@
+{
+  "schemaVersion": 1,
+  "language": "ru",
+  "title": "Партия 01 — повседневная лексика",
+  "source": {
+    "name": "UD Russian-Taiga",
+    "file": "ru_taiga-ud-dev.conllu",
+    "license": "CC BY-SA 4.0",
+    "url": "https://github.com/UniversalDependencies/UD_Russian-Taiga",
+    "attribution": "Universal Dependencies Russian-Taiga contributors"
+  },
+  "status": "editorial_review_batch",
+  "note": "Это короткий список кандидатов для редакторской проверки, а не утверждённые игровые слова. Темы предварительные. Частота относится только к dev-срезу; контекст каждого слова нужно проверить перед окончательным допуском.",
+  "count": 95,
+  "candidates": [
+    {
+      "word": "ЗАРПЛАТА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 10,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "РАБОТА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 8,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "РАБОТАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 7,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ДЕНЬГИ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 5,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ВОЗРАСТ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 5,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "НЕДЕЛЯ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 6,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ВЫХОДНОЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ",
+        "NOUN"
+      ],
+      "taigaDevCount": 5,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ОДЕЖДА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 5,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ОКНО",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 5,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ВЕЩЬ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 5,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ПОМЕЩЕНИЕ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 5,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ПОМОЩЬ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 5,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ВОПРОС",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 5,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ИНТЕРЕС",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 6,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ПРАВИЛО",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 6,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ОСНОВА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 6,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ПРЕДМЕТ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 9,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "СТЕКЛО",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 6,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "КИРПИЧ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 5,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "РУБЛЬ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 6,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "БАБУШКА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 7,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "РЕБЕНОК",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 6,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ДОКТОР",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 5,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ФОТО",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 16,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ФОТОГРАФИЯ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 7,
+      "topic": "повседневная_жизнь",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ВИДЕТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 25,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "СКАЗАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 23,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "СИДЕТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 22,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ЖИТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 18,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ГОВОРИТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 17,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "СТОЯТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 17,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ХОТЕТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 17,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ДУМАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 12,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "СМОТРЕТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 10,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ЛЕЖАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 10,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "НАРИСОВАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 11,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "РИСОВАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 7,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "СПАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 8,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ВЫХОДИТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 7,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ДАВАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 7,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ЖДАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 7,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ИГРАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 7,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "НАЙТИ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 6,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "НАПИСАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 6,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "НАЧИНАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 6,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ПЕТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 6,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ПЛАКАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 6,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "СДЕЛАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 6,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "СОЗДАВАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 6,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ХОДИТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 6,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ГУЛЯТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 5,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ДЕРЖАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 5,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "КРИЧАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 5,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ЛЕТЕТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 5,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ОТКРЫТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 5,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ПИТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 5,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ПОМНИТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 5,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ПОПРОБОВАТЬ",
+      "lemmaPartOfSpeech": [
+        "VERB"
+      ],
+      "taigaDevCount": 5,
+      "topic": "действия",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ЗИМА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 23,
+      "topic": "природа_и_мир",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ЗВЕЗДА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 7,
+      "topic": "природа_и_мир",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ЦВЕТ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 10,
+      "topic": "природа_и_мир",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ДЕРЕВО",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 6,
+      "topic": "природа_и_мир",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ЗЕЛЕНЫЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ"
+      ],
+      "taigaDevCount": 8,
+      "topic": "природа_и_мир",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ГЛУБИНА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 5,
+      "topic": "природа_и_мир",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ПРОРУБЬ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 6,
+      "topic": "природа_и_мир",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "СТРАНА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 12,
+      "topic": "природа_и_мир",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "КРАСИВЫЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ"
+      ],
+      "taigaDevCount": 19,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ХОРОШИЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ"
+      ],
+      "taigaDevCount": 18,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "КРАСОТА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 14,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ДОБРЫЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ"
+      ],
+      "taigaDevCount": 10,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "РОДНОЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ"
+      ],
+      "taigaDevCount": 10,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "СТРАШНЫЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ"
+      ],
+      "taigaDevCount": 9,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ВАЖНЫЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ"
+      ],
+      "taigaDevCount": 8,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "КРУТОЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ"
+      ],
+      "taigaDevCount": 8,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ОТЛИЧНЫЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ"
+      ],
+      "taigaDevCount": 6,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ОГРОМНЫЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ"
+      ],
+      "taigaDevCount": 6,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "МАЛЕНЬКИЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ"
+      ],
+      "taigaDevCount": 5,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "МОЛОДОЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ"
+      ],
+      "taigaDevCount": 5,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "СУДЬБА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 7,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "СМЕРТЬ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 6,
+      "topic": "эмоции_и_оценки",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ЧЕЛОВЕК",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 32,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ЯЗЫК",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 56,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ИСКУССТВО",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 31,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ПРАЗДНИК",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 13,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "КАРТИНА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 11,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "КУЛЬТУРА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 11,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "РАЗВИТИЕ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 10,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ИСТОРИЯ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 7,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ТРАДИЦИЯ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 6,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ЭПОХА",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 8,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "АЛФАВИТ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 6,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "КОМПОЗИЦИЯ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 8,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ХУДОЖНИК",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 9,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "ХУДОЖЕСТВЕННЫЙ",
+      "lemmaPartOfSpeech": [
+        "ADJ"
+      ],
+      "taigaDevCount": 10,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    },
+    {
+      "word": "БОГАТЫРЬ",
+      "lemmaPartOfSpeech": [
+        "NOUN"
+      ],
+      "taigaDevCount": 12,
+      "topic": "общество_и_культура",
+      "register": "neutral_or_context_dependent",
+      "status": "reviewed_candidate",
+      "profiles": [
+        "adult"
+      ],
+      "editorialNote": "Кандидат отобран для редакторской проверки; частота в небольшом срезе не является общей частотностью языка."
+    }
+  ]
+}
