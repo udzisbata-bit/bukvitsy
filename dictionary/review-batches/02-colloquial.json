@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "language": "ru",
+  "title": "Партия 02 — разговорная лексика",
+  "status": "editorial_review_batch",
+  "source": {
+    "type": "editorial_seed",
+    "note": "Начальный список для проверки по корпусным контекстам и словарям; не является импортом корпуса и не допускается автоматически в игры."
+  },
+  "count": 15,
+  "note": "Слова предварительно размечены по регистру и тематике. Проверить написание, часть речи, оттенки значения, актуальность и уместность. Разговорность сама по себе не является причиной отклонения.",
+  "candidates": [
+    {
+      "word": "ПРИКОЛЬНО",
+      "partOfSpeech": "ADJ/ADV",
+      "register": "разговорное",
+      "topic": "эмоции_и_оценки",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "ЗАЛИПАТЬ",
+      "partOfSpeech": "VERB",
+      "register": "разговорное",
+      "topic": "действия",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "ТУСОВАТЬСЯ",
+      "partOfSpeech": "VERB",
+      "register": "разговорное",
+      "topic": "общение",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "ОБЛАЖАТЬСЯ",
+      "partOfSpeech": "VERB",
+      "register": "разговорное",
+      "topic": "действия",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "ПРИКОЛ",
+      "partOfSpeech": "NOUN",
+      "register": "разговорное",
+      "topic": "общение",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "ДВИЖУХА",
+      "partOfSpeech": "NOUN",
+      "register": "сленговое",
+      "topic": "общение",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "БОЛТОВНЯ",
+      "partOfSpeech": "NOUN",
+      "register": "разговорное",
+      "topic": "общение",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "КРУТО",
+      "partOfSpeech": "ADV",
+      "register": "разговорное",
+      "topic": "эмоции_и_оценки",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "БАБКИ",
+      "partOfSpeech": "NOUN",
+      "register": "разговорное",
+      "topic": "деньги",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "ЧУВАК",
+      "partOfSpeech": "NOUN",
+      "register": "разговорное",
+      "topic": "люди_и_отношения",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "ОТЖИГАТЬ",
+      "partOfSpeech": "VERB",
+      "register": "разговорное",
+      "topic": "действия",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "ЗАМОРОЧКА",
+      "partOfSpeech": "NOUN",
+      "register": "разговорное",
+      "topic": "состояния",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "БАРДАК",
+      "partOfSpeech": "NOUN",
+      "register": "разговорное",
+      "topic": "повседневная_жизнь",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "ОБАЛДЕТЬ",
+      "partOfSpeech": "VERB",
+      "register": "разговорное",
+      "topic": "эмоции_и_оценки",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    },
+    {
+      "word": "ЗАБАВНО",
+      "partOfSpeech": "ADV",
+      "register": "разговорное",
+      "topic": "эмоции_и_оценки",
+      "status": "candidate_needs_review",
+      "profiles": [
+        "adult"
+      ],
+      "definition": null,
+      "source": "editorial_seed",
+      "editorialNote": "Требуется подтверждение употребления и короткое локальное определение."
+    }
+  ]
+}
